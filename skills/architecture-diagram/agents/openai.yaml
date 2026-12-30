@@ -1,0 +1,4 @@
+interface:
+  display_name: "아키텍처 다이어그램"
+  short_description: "설계 의도와 독자에 맞춰 시스템 구조와 동작을 그리거나 검토합니다"
+  default_prompt: "Use $architecture-diagram to diagram this system for a design review."
