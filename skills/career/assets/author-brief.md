@@ -4,11 +4,11 @@
 - 목표 직무: {{ROLE}}
 - JD 읽기용 스냅샷: {{JD}}
 - JD 출처·조회 시점·버전: [승인된 개인 루트에서만 기입]
-- 언어·독자·분량: [사용자 지정]
+- 언어·독자·분량: [한국어 기본·요청 언어; 이력서·포트폴리오 A4 세로만]
 - 본인 author 확인: {{AUTHOR}}
 - author 적용 출처·공동 작업의 본인 범위: [확인 필요]
 - Vault career 루트·읽기 및 근거·검토 기록 범위: [사용자 확인 필요; 자동 추정 금지]
-- 생성 요청의 지정 Drive 신규 저장 범위: `career/{resume,portfolio}/{master,roles/<role>,applications/<job>}/<version>/`
+- 생성 요청의 지정 Drive 신규 저장 범위: [career 경로 계약](../SKILL.md)에 따른 대상 폴더·버전 파일명
 - 로컬 임시 생성·렌더 범위: [필요 시 확인; 기준 저장소 아님]
 - Vault 검토 기록 상대 경로: `drafts/<새 작업명>/` [이력서·포폴 사본 금지]
 - 제외 정보·공개 허용 범위: [사용자 확인 필요]
@@ -21,16 +21,16 @@
 | Timeline.md: 기간·역할 | [입력 참조] | [확인 필요] |
 | Competencies.md: 역량·사례 | [입력 참조] | [확인 필요] |
 | projects/ 및 profile/의 검토된 사실 | [입력 참조] | [확인 필요] |
-| Typst 규칙·엔트리·자산·폰트 | [사용자 제공 참조·버전] | [접근·기존 도구 확인 필요] |
+| 작성 규칙·Typst 템플릿 | [write-resume](../../write-resume/SKILL.md) / [write-portfolio](../../write-portfolio/SKILL.md)의 번들·버전 | [작업별 실제 읽기·기존 렌더 도구 확인] |
 
 ## 산출물 합의
 
 - Vault: brief / evidence / review 및 검증한 버전별 Drive 링크만
-- Drive: 모든 생성 resume / portfolio Markdown (초안·Master·직무별·JD별·제출본)
-- Typst 원본·의존 파일·PDF: [선택; 동일 Drive 새 버전 묶음에 보관, 부수 쓰기 범위 확인]
+- Drive: 공통 코드를 인라인한 독립 `.typ`·`.pdf` 한 쌍, 버전 파일명으로 신규 저장
+- Markdown 초안: 승인된 로컬 임시 용도만
 - 원격 동기화·파일 및 버전 링크 검증: [미확인; 로컬 존재만으로 완료 금지]
-- 다이어그램: [필요 여부; architecture-diagram 사용]
+- 다이어그램: [신규·수정 시 Nika Skills의 architecture-diagram 필수: ../../architecture-diagram/SKILL.md]
 - 지정 Drive 신규 저장과 공유·제출·Notion 변경: 별도 작업·승인으로 구분
 - Notion 문서 연결: 실제 제출 버전만, 별도 승인 후
 - 기존 파일 수정·공유·이전 파일 자동삭제: 금지
-- 기존 파일과 이름 충돌: 새 버전 경로를 제안하고 확인
+- 기존 파일과 이름 충돌: 새 버전 파일명을 제안하고 확인

@@ -27,6 +27,8 @@ description: 확인된 경력 근거로 MLOps·Kubernetes·AI Platform 직무별
 
 ## 제작 자료
 
+- [프로젝트별 상세 경험 정리표](assets/project-template.md)에서 조사 과정, 검토한 대안, 구현과 검증 조건을 정리하고 공개 가능한 항목만 세로형 본문으로 옮긴다.
+
 - [디자인](references/design-guide.md): 규격·색·글꼴·위계
 - [시각화](references/visualization.md): 구조·상태·실험 근거
 - [Typst](references/typst-guide.md): 함수·인라인 배포·실제 렌더 절차
