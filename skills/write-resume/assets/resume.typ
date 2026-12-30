@@ -32,9 +32,9 @@
   body, text(9.5pt, gray, period))
 #let entry(name, period, stack, overview, role, first: false) = [
   #if not first [
-    #v(14pt)
+    #v(19pt)
     #line(length: 100%, stroke: 0.55pt + rgb("#ccd5dd"))
-    #v(14pt)
+    #v(19pt)
   ]
   #dated(text(15pt, ink, weight: "bold", name), period)
   #v(10pt)
@@ -46,16 +46,15 @@
 ]
 #let metric(body) = box(fill: rgb("#def4ed"), radius: 1.5pt, inset: (x: 2pt), outset: (y: 1pt),
   text(teal, weight: "bold", body))
-#let result(body, first: false) = block(above: if first { 17pt } else { 27pt }, sticky: true, inset: (left: 5pt),
-  grid(columns: (14pt, 1fr), text(teal, 12pt)[•], text(12pt, ink, weight: "bold", body)))
+#let result(body, first: false) = block(above: if first { 13pt } else { 17pt }, sticky: true, inset: (left: 5pt),
+  grid(columns: (14pt, 1fr), text(black, 12pt)[•], text(12pt, ink, weight: "bold", body)))
 #let point(body) = block(above: 8pt, inset: (left: 19pt),
   grid(columns: (12pt, 1fr), text(gray)[–], body))
 #let info(label, body, period) = block(above: 12pt,
   dated([#box(width: 41pt, text(10pt, ink, weight: "bold", label))#body], period))
 #let article(url, name, summary) = block(above: 10pt, breakable: false)[
-  #text(11pt, teal, weight: "bold", link(url, underline[#name ↗]))
-  #v(6pt)
-  #text(10.5pt, ink, summary)
+  #result(first: true, link(url)[#name~↗])
+  #point(summary)
 ]
 #let projects() = [
   #pagebreak()
