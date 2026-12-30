@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 308" width="720" height="308" role="img" aria-labelledby="title desc">
+  <title id="title">보고서 내보내기 · 파일 생성 워커 확대</title>
+  <desc id="desc">작업 큐에서 받은 입력을 워커가 확인하고 인코딩한 다음 파일 저장소에 기록한다. 점선은 워커의 확대 범위다.</desc>
+  <rect width="720" height="308" fill="#fff"/>
+  <g font-family="Noto Sans CJK KR, sans-serif" fill="#182d43" font-size="17" text-anchor="middle">
+    <g id="overview">
+      <text x="26" y="32" font-size="20" text-anchor="start" font-weight="bold">보고서 내보내기 · 비동기 처리 경로</text>
+      <rect x="26" y="60" width="146" height="54" rx="6" fill="#eef2f7" stroke="#8093ab"/>
+      <rect x="268" y="60" width="184" height="54" rx="6" fill="#065f57"/>
+      <rect x="548" y="60" width="146" height="54" rx="6" fill="#eef2f7" stroke="#8093ab"/>
+      <text x="99" y="93">작업 큐</text>
+      <text x="360" y="93" fill="white" font-weight="bold">파일 생성 워커</text>
+      <text x="621" y="93">파일 저장소</text>
+      <text x="220" y="78" font-size="15">작업 전달</text>
+      <text x="500" y="78" font-size="15">결과 저장</text>
+      <path d="M172 87 H256 M452 87 H536" stroke="#324960" stroke-width="2"/>
+      <path d="M256 81v12l12 -6z M536 81v12l12 -6z" fill="#324960"/>
+    </g>
+    <path d="M268 114L32 180 M452 114L688 180" stroke="#065f57" stroke-dasharray="6 4" fill="none"/>
+    <g id="worker">
+      <rect x="26" y="180" width="668" height="106" rx="6" fill="#e7f6f2" stroke="#065f57"/>
+      <text x="46" y="208" text-anchor="start" font-weight="bold" fill="#065f57">파일 생성 워커 · 내부 단계</text>
+      <g fill="white" stroke="#508d85">
+        <rect x="46" y="222" width="172" height="46" rx="5"/>
+        <rect x="274" y="222" width="172" height="46" rx="5"/>
+        <rect x="502" y="222" width="172" height="46" rx="5"/>
+      </g>
+      <text x="132" y="251">입력 확인</text>
+      <text x="360" y="251">파일 인코딩</text>
+      <text x="588" y="251">저장 요청</text>
+      <path d="M218 245 H262 M446 245 H490" stroke="#324960" stroke-width="2"/>
+      <path d="M262 239v12l12 -6z M490 239v12l12 -6z" fill="#324960"/>
+    </g>
+  </g>
+</svg>
