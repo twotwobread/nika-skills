@@ -60,3 +60,32 @@
     place(top+left,dx:417pt,dy:py(arr.last())-5pt,text(9.5pt,col,weight:"bold",lab))
   }
 })
+
+// 프로젝트마다 독립된 작업·그림·표 번호와 머리말을 사용한다.
+#let task-no=counter("portfolio-task")
+#let diagram-no=counter("portfolio-diagram")
+#let table-no=counter("portfolio-table")
+#let chapter(name,person,body)={
+  set page(header:[
+    #text(9pt,green,weight:"bold",name)
+    #h(1fr)
+    #text(9pt,gray)[#person · 기술 포트폴리오]
+  ])
+  set list(marker:text(black)[•],body-indent:9pt,spacing:8pt)
+  task-no.update(0)
+  diagram-no.update(0)
+  table-no.update(0)
+  body
+}
+#let task(t,repeat:false)={
+  if not repeat { task-no.step() }
+  title(context task-no.display("01"),t)
+}
+#let illustration(t)={
+  diagram-no.step()
+  fig([그림 #context diagram-no.display("1")],t)
+}
+#let comparison(t)={
+  table-no.step()
+  fig([표 #context table-no.display("1")],t)
+}

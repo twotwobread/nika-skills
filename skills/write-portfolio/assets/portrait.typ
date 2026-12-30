@@ -6,26 +6,53 @@
 #set document(title:project,author:person)
 #set text(font:"Noto Sans CJK KR",lang:"ko",size:11.3pt,fill:rgb("202b35"))
 #set par(leading:8.5pt,spacing:10pt,linebreaks:"simple")
-#set list(marker:text(black)[•],body-indent:9pt,spacing:8pt)
-#set page(paper:"a4",margin:(x:18mm,top:22mm,bottom:21mm),header:[#text(9pt,green,weight:"bold")[기술 포트폴리오 · 합성 예제] #h(1fr) #text(9pt,gray)[#person]],footer:context [#rule #v(3pt) #text(9pt,gray)[#person / #role #h(1fr) #counter(page).display("01 / 01",both:true)]])
-#text(22pt,navy,weight:"bold")[#project]
+#set page(paper:"a4",margin:(x:18mm,top:22mm,bottom:21mm),footer:context [#rule #v(3pt) #text(9pt,gray)[#person / #role #h(1fr) #counter(page).display("01 / 01",both:true)]])
 
-가상의 편집자가 문서를 변환하고 처리 상태를 확인하는 연습용 서비스
-#meta[기간 · 인원][가상 일정 2032.03–2032.04 / 가상 팀 4명]
-#meta[담당 범위][재시도 상태 모델 직접 설계, 요청 인터페이스 공동 설계]
+// 가상 시스템의 편집용 Mermaid. 질문은 ‘편집기에서 제출한 문서가 어디에 기록되는가?’
+// flowchart LR
+// A[편집기] -->|변환 요청| B[접수 API]
+// B -->|작업 등록| C[작업 처리]
+// C -->|결과 기록| D[결과 저장소]
+#let architecture="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 680 88'>
+<g font-family='Noto Sans CJK KR' font-size='14' text-anchor='middle' fill='#192f47'>
+<rect x='1' y='27' width='113' height='48' fill='white' stroke='#516478' rx='5'/>
+<rect x='189' y='27' width='113' height='48' fill='#fce7c3' rx='5'/>
+<rect x='377' y='27' width='113' height='48' fill='#086960' rx='5'/>
+<rect x='565' y='27' width='113' height='48' fill='white' stroke='#516478' rx='5'/>
+<text x='57' y='56'>편집기</text><text x='245' y='56'>접수 API</text>
+<text x='433' y='56' fill='white'>작업 처리</text><text x='621' y='56'>결과 저장소</text>
+<path d='M114 51h70m-8 -6l8 6 -8 6 M302 51h70m-8 -6l8 6 -8 6 M490 51h70m-8 -6l8 6 -8 6' stroke='#192f47' stroke-width='2' fill='none'/>
+<text x='151' y='39'>변환 요청</text><text x='339' y='39'>작업 등록</text><text x='527' y='39'>결과 기록</text>
+</g></svg>"
+#let task-name=[완료 결과 재사용으로 문서 중복 변환 방지]
+#chapter(project,person)[
+#text(22pt,navy,weight:"bold")[#project]
+#v(4pt)
+편집자가 문서를 변환하고 처리 상태를 확인하는 가상 서비스입니다.
+#meta[기간 · 인원][2032.03–2032.04 / 개발자 4명]
+#meta[담당 범위][재시도 상태 모델 직접 설계 · 요청 인터페이스 공동 설계]
 #meta[기술][상태 머신 · 작업 큐 · 로컬 테스트]
 #rule
-#let task=[중복 요청의 처리 상태를 분리하는 설계]
-#title([01],task)
+#illustration[문서 변환 요청부터 결과 기록까지 · 가상 구조] <system>
+#image(bytes(architecture),format:"svg",width:100%,alt:"편집기의 변환 요청을 API가 접수하고 처리기가 결과를 저장")
+#meta[설계 범위][직접 — 작업 처리 / 공동 — 접수 API / 기존 — 편집기와 결과 저장소]
+#sub[핵심 성과]
+- 완료된 문서 재요청 시 저장된 결과 반환
+- 가상 시험에서 전체 p95 #hi[24초 → 18초] #see(<comparison>)[표 1]
+#task(task-name)
 #sub[문제 상황]
-- 같은 문서를 다시 요청하면 처리 중인지 실패했는지 구별하기 어려운 가상 상황
-#sub[문제 해결 과정]
-- *접수와 완료 상태를 분리*
-  - 접수 응답에 작업 식별자를 반환하고 완료 여부는 별도 조회
-  - 동기 대기 대안보다 연결 점유가 적지만 상태 보관과 정리 비용이 추가됨
-- *재시도 범위를 명시*
-  - 성공한 작업은 결과를 재사용하고 실패한 작업만 명시적 요청으로 재개
-#code[의사 코드][가상 동작 명세][
+- 변환 도중 연결이 끊기면 편집기에서 기존 작업의 처리 상태를 확인하기 어려움
+- 재요청마다 같은 문서를 다시 변환해 처리 슬롯 점유 #see(<system>)[그림 1]
+#sub[설계 및 구현]
+- *접수와 완료 상태 분리*
+  - 연결을 유지한 채 변환 완료를 기다리는 대신 요청 접수 시 작업 ID 반환
+  - 편집기가 해당 ID로 작업 상태를 조회하도록 인터페이스 공동 설계
+- *재시도 대상 제한*
+  - 성공한 작업에는 저장된 결과 반환
+  - 실패한 작업은 사용자가 재시도를 요청한 경우에만 재개
+#pagebreak()
+#task(repeat:true, task-name)
+#code[의사 코드][작업 상태에 따른 재시도 판단][
 ```text
 if status == completed:
     return stored_result
@@ -36,24 +63,14 @@ else:
 ```
 ]
 #sub[적용 결과]
-- #hi[접수와 처리 완료를 구별하는 인터페이스]를 예제로 구성 #see(<state>)[그림 1]
-- 가상 로컬 시험에서 완료 결과 재사용, 실패 작업은 재시도 요청 시에만 재개
-- 동시 재시도에 따른 중복 실행과 작업 상태 보관 비용은 미검증
-#pagebreak()
-#title([01],task)
-#fig[그림 1][가상 요청의 접수와 결과 기록 · 제안 구조] <state>
-#panel[
-#text(9.6pt,navy,weight:"bold")[편집기가 제출한 요청이 어디에 기록되는가?]
-#v(8pt)
-#lane(tag[편집기],shared[접수 API],own[작업 처리],tag[결과 저장])
-#v(7pt)
-#text(9pt,gray)[상태 조회 시 편집기는 접수 API에 작업 ID를 보내며, API는 저장된 처리 상태를 반환한다.]
-#v(9pt)
-#text(9pt,gray)[직접 설계: 작업 처리 / 공동 설계: 접수 API / 외부 구성: 편집기·저장]
-]
-#fig[표 1][합성 비교 · 동일한 가상 입력, 각 구성 40건] <comparison>
-#tab((40%,30%,30%),[항목],[기준 구성],[비교 구성],[전체 p95],[24초],[18초],[변화],[기준],[25% 감소])
-#note[측정 자료가 아닌 디자인 예제. 실제 작성 시 측정 주체·기간·자원·방법과 출처로 교체한다.]
-#fig[그래프 1][가상 구간별 응답시간 · 전체 p95와 별개] <trend>
+- 가상 로컬 시험에서 완료 작업 재요청 시 처리 슬롯 추가 점유 방지
+- 같은 문서 요청 40건씩을 10분간 재생해 접수부터 결과 확인까지의 시간 비교
+#comparison[문서 변환 요청의 전체 p95 · 가상 시험] <comparison>
+#tab((40%,30%,30%),[항목],[매번 변환],[결과 재사용],[전체 p95],[24초],[18초],[변화],[기준],[25% 감소])
+#fig[그래프 1][가상 1분 구간별 응답시간 · 단위 초] <trend>
 #chart((8,12,16,20,24,28,26,22,20,18),(7,10,14,16,18,20,18,16,14,12))
-#note[각 점은 합성된 1분 구간 값이다. 구간 p95의 평균을 전체 p95로 해석하지 않는다.]
+#note[그래프는 합성한 구간값이다. 표의 전체 p95는 구간 p95의 평균으로 계산하지 않는다.]
+#sub[설계상 고려사항]
+- 결과 재사용 기간이 늘어날수록 저장 공간과 만료 처리 부담 증가
+- 순차 요청만 시험해 동시 재시도 시 중복 실행 가능성은 추가 검증 필요
+]

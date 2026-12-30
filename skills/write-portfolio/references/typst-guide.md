@@ -11,12 +11,14 @@
 
 | 기능 | 함수 |
 |---|---|
+| 프로젝트 | `chapter(name,person,body)` 블록마다 새 페이지·머리말·검은 불릿 및 작업·그림·표 카운터 초기화 |
+| 자동 번호 | `task(t)`, 같은 작업 다음 장은 `task(repeat:true,t)`, `illustration(t)`, `comparison(t)` |
 | 세로 제목·본문 | `title(n,t)`, `sub(t)`, `meta(a,b)`, `note(t)` |
 | 강조·표·코드 | `hi(t)`, `tab(cols,..cells)`, `code(tag,caption,body)` |
 | 내부 참조 | `fig(a,b)` 뒤 유일한 라벨, `see(dest,t)` |
 | 구조·상태 | `panel`, `lane`, `tag`, `own`, `shared`, `transition(a,b,c,d)` |
 | 그래프 | `chart(fixed,auto-series)`: 각 배열 10개, 1분 구간, 0–50초. 다른 데이터는 길이 검사·좌표·눈금·단위·범례를 함께 변경 |
 
-문서 설정·프로젝트 데이터는 진입 파일, 스타일은 components에 둔다. 본문은 grid·block·list로 흐르게 하고 place는 고정 그림 내부에 한정한다. 제목·캡션은 sticky, 짧은 코드·그림은 필요할 때만 breakable:false를 사용한다. 긴 블록은 나눈다. 페이지 번호는 counter(page), 작업·그림 번호는 수동 갱신한다. 코드와 특수문자는 raw 또는 문자열로 처리한다.
+문서 설정·프로젝트 데이터는 진입 파일, 스타일은 components에 둔다. 본문은 grid·block·list로 흐르게 하고 place는 고정 그림 내부에 한정한다. 제목·캡션은 sticky, 짧은 코드·그림은 필요할 때만 breakable:false를 사용한다. 긴 블록은 나눈다. 페이지 번호는 counter(page), 작업·그림·표 번호는 프로젝트 안에서 자동으로 갱신한다. 기존 수동 함수 title·fig와 섞어 번호가 어긋나지 않게 한다. 내부 링크의 라벨은 문서 전체에서 유일하게 지정하고 표시 번호를 PDF와 대조한다. 코드와 특수문자는 raw 또는 문자열로 처리한다.
 
 최종 점검은 문제 상황과 적용 결과를 연달아 읽고, 각 불릿이 선택 이유·직접 변경·검증 중 하나를 설명하는지 확인한다. 컴파일 성공과 시각 검수 완료는 별도로 보고한다.
