@@ -50,7 +50,13 @@ try {
   await checkDiagram();
   const career = join(home, '.agents/skills/career');
   const checkCareer = async () => {
-    assert.equal(await readFile(join(career, 'SKILL.md'), 'utf8'), await readFile(join(root, 'skills/career/SKILL.md'), 'utf8'));
+    for (const file of [
+      'SKILL.md', 'scripts/observe.mjs', 'scripts/evidence.mjs', 'scripts/jobs.mjs',
+      'references/evidence.md', 'references/author.md', 'references/jobs.md',
+      ...['brief', 'evidence', 'portfolio', 'resume', 'review'].map(name => `assets/author-${name}.md`)
+    ]) {
+      assert.equal(await readFile(join(career, file), 'utf8'), await readFile(join(root, 'skills/career', file), 'utf8'));
+    }
   };
   await checkCareer();
   const lookup = join(home, '.agents/skills/knowledge-lookup');
