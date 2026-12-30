@@ -3,7 +3,7 @@
 여러 프로젝트의 pi·Codex 세션에서 사용하는 개인 공통 스킬을 설치·업데이트하는 패키지.
 기존 Learning Wiki의 Go CLI, npm 플랫폼 패키지, CI/CD를 재사용합니다.
 
-현재 소스(다음 릴리스)는 **learning-capture**, **knowledge-lookup**, **build-learning-materials**, **architecture-diagram**, **write-resume**, **career**를 포함합니다. npm `0.4.0`에는 learning-capture만 있습니다. 지식 조회·사전 허용된 자발적 수집은 스킬과 사용자 지침으로 연결하며, DB·서버·세션 훅·자동 ingest는 추가하지 않습니다. [가벼운 지식 활용·수집 흐름](docs/knowledge-workflow.md)과 [시각적 학습 자료 제작](docs/learning-materials.md)을 참고하세요.
+현재 소스(다음 릴리스)는 **learning-capture**, **knowledge-lookup**, **build-learning-materials**, **architecture-diagram**, **write-resume**, **write-portfolio**, **career**를 포함합니다. npm `0.4.0`에는 learning-capture만 있습니다. 지식 조회·사전 허용된 자발적 수집은 스킬과 사용자 지침으로 연결하며, DB·서버·세션 훅·자동 ingest는 추가하지 않습니다. [가벼운 지식 활용·수집 흐름](docs/knowledge-workflow.md)과 [시각적 학습 자료 제작](docs/learning-materials.md)을 참고하세요.
 
 ## 아키텍처 다이어그램
 

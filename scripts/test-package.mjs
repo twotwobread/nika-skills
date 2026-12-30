@@ -50,6 +50,9 @@ try {
   await checkDiagram();
   const career = join(home, '.agents/skills/career');
   const checkCareer = async () => {
+    for (const file of ['SKILL.md', 'assets/portrait.typ', 'assets/components.typ']) {
+      assert.equal(await readFile(join(home, '.agents/skills/write-portfolio', file), 'utf8'), await readFile(join(root, 'skills/write-portfolio', file), 'utf8'));
+    }
     for (const file of ['SKILL.md', 'assets/resume.typ']) {
       assert.equal(await readFile(join(home, '.agents/skills/write-resume', file), 'utf8'), await readFile(join(root, 'skills/write-resume', file), 'utf8'));
     }
@@ -98,12 +101,13 @@ try {
   await rm(lookup, { recursive: true });
   await rm(materials, { recursive: true });
   await rm(join(home, '.agents/skills/write-resume'), { recursive: true });
+  await rm(join(home, '.agents/skills/write-portfolio'), { recursive: true });
   await rm(career, { recursive: true });
   const updated = run(['update']);
   assert.equal(updated.status, 0, updated.stderr);
   const statuses = JSON.parse(run(['status']).stdout);
   await checkDiagram();
-  assert.deepEqual(statuses.map(s => s.name).sort(), ['architecture-diagram', 'build-learning-materials', 'career', 'knowledge-lookup', 'learning-capture', 'write-resume']);
+  assert.deepEqual(statuses.map(s => s.name).sort(), ['architecture-diagram', 'build-learning-materials', 'career', 'knowledge-lookup', 'learning-capture', 'write-portfolio', 'write-resume']);
   await checkCareer();
   const originalCareer = await readFile(join(career, 'SKILL.md'), 'utf8');
   await writeFile(join(career, 'SKILL.md'), 'local career customization');

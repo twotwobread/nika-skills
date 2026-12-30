@@ -26,7 +26,7 @@ func TestInstallRepeatableAndShared(t *testing.T) {
 		t.Fatal(err)
 	}
 	entries, err := os.ReadDir(filepath.Dir(filepath.Dir(skill)))
-	if err != nil || len(entries) != 6 || entries[0].Name() != "architecture-diagram" || entries[1].Name() != "build-learning-materials" || entries[2].Name() != "career" || entries[3].Name() != "knowledge-lookup" || entries[4].Name() != "learning-capture" || entries[5].Name() != "write-resume" {
+	if err != nil || len(entries) != 7 || entries[0].Name() != "architecture-diagram" || entries[1].Name() != "build-learning-materials" || entries[2].Name() != "career" || entries[3].Name() != "knowledge-lookup" || entries[4].Name() != "learning-capture" || entries[5].Name() != "write-portfolio" || entries[6].Name() != "write-resume" {
 		t.Fatalf("expected one shared installation per bundled skill: %v %v", entries, err)
 	}
 	for _, path := range []string{
@@ -37,6 +37,7 @@ func TestInstallRepeatableAndShared(t *testing.T) {
 		filepath.Join(home, ".agents/skills/build-learning-materials/assets/studio/build.py"),
 		filepath.Join(home, ".agents/skills/build-learning-materials/assets/studio/runtime/feedback.js"),
 		filepath.Join(home, ".agents/skills/career/SKILL.md"),
+		filepath.Join(home, ".agents/skills/write-portfolio/SKILL.md"),
 		filepath.Join(home, ".agents/skills/write-resume/SKILL.md"),
 		filepath.Join(home, ".agents/skills/knowledge-lookup/SKILL.md"),
 		filepath.Join(home, ".agents/skills/learning-capture/references/session-guidance.md"),
