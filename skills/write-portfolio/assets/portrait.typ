@@ -6,7 +6,7 @@
 #set document(title:project,author:person)
 #set text(font:"Noto Sans CJK KR",lang:"ko",size:11.3pt,fill:rgb("202b35"))
 #set par(leading:8.5pt,spacing:10pt,linebreaks:"simple")
-#set page(paper:"a4",margin:(x:18mm,top:22mm,bottom:21mm),footer:context [#rule #v(3pt) #text(9pt,gray)[#person / #role #h(1fr) #counter(page).display("01 / 01",both:true)]])
+#set page(paper:"a4",margin:(x:18mm,top:22mm,bottom:21mm),footer:context [#rule #v(3pt) #text(9pt,gray)[#person / #role #h(1fr) #page-numbers()]])
 
 // 가상 시스템의 편집용 Mermaid. 질문은 ‘편집기에서 제출한 문서가 어디에 기록되는가?’
 // flowchart LR
@@ -33,12 +33,13 @@
 #meta[담당 범위][재시도 상태 모델 직접 설계 · 요청 인터페이스 공동 설계]
 #meta[기술][상태 머신 · 작업 큐 · 로컬 테스트]
 #rule
+#sub[시스템 구성]
 #illustration[문서 변환 요청부터 결과 기록까지 · 가상 구조] <system>
 #image(bytes(architecture),format:"svg",width:100%,alt:"편집기의 변환 요청을 API가 접수하고 처리기가 결과를 저장")
-#meta[서비스 구성][접수 API와 작업 처리기가 변환 서비스 내부에서 실행]
-#sub[핵심 성과]
-- 완료된 문서 재요청 시 저장된 결과 반환
-- 가상 시험에서 전체 p95 #hi[24초 → 18초] #see(<comparison>)[표 1]
+- 접수 API에서 작업 ID를 발급해 편집기 연결이 끊겨도 처리 상태 조회 가능
+- 작업 처리기가 결과를 저장하면 편집기는 같은 ID로 완료 문서 조회
+#work-index()
+#pagebreak()
 #task(task-name)
 #sub[문제 상황]
 - 변환 도중 연결이 끊기면 편집기에서 기존 작업의 처리 상태를 확인하기 어려움
