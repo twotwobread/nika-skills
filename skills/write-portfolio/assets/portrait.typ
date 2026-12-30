@@ -16,11 +16,11 @@
 #let architecture="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 680 88'>
 <g font-family='Noto Sans CJK KR' font-size='14' text-anchor='middle' fill='#192f47'>
 <rect x='1' y='27' width='113' height='48' fill='white' stroke='#516478' rx='5'/>
-<rect x='189' y='27' width='113' height='48' fill='#fce7c3' rx='5'/>
-<rect x='377' y='27' width='113' height='48' fill='#086960' rx='5'/>
+<rect x='189' y='27' width='113' height='48' fill='#def4ed' rx='5'/>
+<rect x='377' y='27' width='113' height='48' fill='#def4ed' rx='5'/>
 <rect x='565' y='27' width='113' height='48' fill='white' stroke='#516478' rx='5'/>
 <text x='57' y='56'>편집기</text><text x='245' y='56'>접수 API</text>
-<text x='433' y='56' fill='white'>작업 처리</text><text x='621' y='56'>결과 저장소</text>
+<text x='433' y='56'>작업 처리</text><text x='621' y='56'>결과 저장소</text>
 <path d='M114 51h70m-8 -6l8 6 -8 6 M302 51h70m-8 -6l8 6 -8 6 M490 51h70m-8 -6l8 6 -8 6' stroke='#192f47' stroke-width='2' fill='none'/>
 <text x='151' y='39'>변환 요청</text><text x='339' y='39'>작업 등록</text><text x='527' y='39'>결과 기록</text>
 </g></svg>"
@@ -29,13 +29,13 @@
 #text(22pt,navy,weight:"bold")[#project]
 #v(4pt)
 편집자가 문서를 변환하고 처리 상태를 확인하는 가상 서비스입니다.
-#meta[기간 · 인원][2032.03–2032.04 / 개발자 4명]
+#meta[기간 · 인원][2032.03 #text("~") 2032.04 / 개발자 4명]
 #meta[담당 범위][재시도 상태 모델 직접 설계 · 요청 인터페이스 공동 설계]
 #meta[기술][상태 머신 · 작업 큐 · 로컬 테스트]
 #rule
 #illustration[문서 변환 요청부터 결과 기록까지 · 가상 구조] <system>
 #image(bytes(architecture),format:"svg",width:100%,alt:"편집기의 변환 요청을 API가 접수하고 처리기가 결과를 저장")
-#meta[설계 범위][직접 — 작업 처리 / 공동 — 접수 API / 기존 — 편집기와 결과 저장소]
+#meta[서비스 구성][접수 API와 작업 처리기가 변환 서비스 내부에서 실행]
 #sub[핵심 성과]
 - 완료된 문서 재요청 시 저장된 결과 반환
 - 가상 시험에서 전체 p95 #hi[24초 → 18초] #see(<comparison>)[표 1]
