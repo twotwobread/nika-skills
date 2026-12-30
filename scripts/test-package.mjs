@@ -51,7 +51,7 @@ try {
   const career = join(home, '.agents/skills/career');
   const checkCareer = async () => {
     for (const file of [
-      'SKILL.md', 'scripts/observe.mjs', 'scripts/evidence.mjs', 'scripts/jobs.mjs',
+      'SKILL.md', 'scripts/bundle.mjs', 'scripts/observe.mjs', 'scripts/evidence.mjs', 'scripts/jobs.mjs',
       'references/evidence.md', 'references/author.md', 'references/jobs.md',
       ...['brief', 'evidence', 'portfolio', 'resume', 'review'].map(name => `assets/author-${name}.md`)
     ]) {
