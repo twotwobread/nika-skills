@@ -50,6 +50,11 @@
   grid(columns: (12pt, 1fr), text(gray)[–], body))
 #let info(label, body, period) = block(above: 12pt,
   dated([#box(width: 41pt, text(10pt, ink, weight: "bold", label))#body], period))
+#let article(url, name, summary) = block(above: 10pt, breakable: false)[
+  #text(11pt, teal, weight: "bold", link(url)[#name ↗])
+  #v(6pt)
+  #text(10.5pt, ink, summary)
+]
 #let projects() = [
   #pagebreak()
   #title[주요 프로젝트]
@@ -96,12 +101,17 @@
 #point[필수 항목이 누락된 행 하나로 전체 파일 처리가 중단되는 현상 확인]
 #point[정상 행의 재처리를 피하기 위해 필수 항목을 먼저 검사하고 오류 행을 검토 목록에 저장]
 #point[합성 데이터 100건 중 누락 5건을 분리하고 *정상 95건 모두 분류* 확인]
-#title[주요 프로젝트]
+#projects()
 #entry([가상 예약 연습 도구], [2041.04 – 2041.08], [JavaScript · SQLite],
   [학생이 실습실을 예약하고 재시도한 신청의 처리 결과를 확인하는 가상 도구입니다.],
   [개인 학습 · 저장 로직 담당], first: true)
 #result[예약 요청 식별자로 재전송 시 중복 기록 방지]
 #point[요청 식별자가 같으면 기존 예약을 조회해 결과를 반환하도록 저장 로직 변경]
 #point[동일한 요청을 순차적으로 3회 전송해 *예약 1건 유지* 확인]
-#title[학력 · 교육]
+#title[기술 블로그 기고]
+#article("https://example.invalid/article")[도서 목록의 잘못된 행만 분리하기][누락 필드를 먼저 검사하고 오류 행을 별도로 돌려주는 입력 검증 방식 소개]
+#title[학력 · 자격 · 교육 · 활동]
+#info([학력], [가상대학교 소프트웨어학과 학사], [2040.02 졸업])
+#info([자격], [가상 자료처리 자격], [2041.09 취득])
 #info([교육], [가상 소프트웨어 설계 과정], [2040.09 수료])
+#info([활동], [가상 도서관 데이터 실습 멘토], [2041.05 – 2041.08])

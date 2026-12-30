@@ -29,13 +29,16 @@
 ```text
 if status == completed:
     return stored_result
+if status == failed and retry_requested:
+    return resume_job()
 else:
     return current_status
 ```
 ]
 #sub[적용 결과]
 - #hi[접수와 처리 완료를 구별하는 인터페이스]를 예제로 구성 #see(<state>)[그림 1]
-- 아래 표와 그래프는 레이아웃 검증용 합성 값이며 실제 성과가 아님
+- 가상 로컬 시험에서 완료 결과 재사용, 실패 작업은 재시도 요청 시에만 재개
+- 동시 재시도에 따른 중복 실행과 작업 상태 보관 비용은 미검증
 #pagebreak()
 #title([01],task)
 #fig[그림 1][가상 요청의 접수와 결과 기록 · 제안 구조] <state>
