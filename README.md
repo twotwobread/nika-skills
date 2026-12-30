@@ -3,7 +3,7 @@
 여러 프로젝트의 pi·Codex 세션에서 사용하는 개인 공통 스킬을 설치·업데이트하는 패키지.
 기존 Learning Wiki의 Go CLI, npm 플랫폼 패키지, CI/CD를 재사용합니다.
 
-현재 소스(다음 릴리스)는 **learning-capture**, **knowledge-lookup**, **build-learning-materials**, **architecture-diagram**, **write-resume**, **write-portfolio**, **career**를 포함합니다. npm `0.4.0`에는 learning-capture만 있습니다. 지식 조회·사전 허용된 자발적 수집은 스킬과 사용자 지침으로 연결하며, DB·서버·세션 훅·자동 ingest는 추가하지 않습니다. [가벼운 지식 활용·수집 흐름](docs/knowledge-workflow.md)과 [시각적 학습 자료 제작](docs/learning-materials.md)을 참고하세요.
+현재 소스(다음 릴리스)는 **learning-capture**, **knowledge-lookup**, **build-learning-materials**, **architecture-diagram**, **analyze-job-description**, **write-resume**, **write-portfolio**, **career**를 포함합니다. npm `0.4.0`에는 learning-capture만 있습니다. 지식 조회·사전 허용된 자발적 수집은 스킬과 사용자 지침으로 연결하며, DB·서버·세션 훅·자동 ingest는 추가하지 않습니다. [가벼운 지식 활용·수집 흐름](docs/knowledge-workflow.md)과 [시각적 학습 자료 제작](docs/learning-materials.md)을 참고하세요.
 
 ## 아키텍처 다이어그램
 
@@ -15,6 +15,8 @@
 [작성 절차](skills/architecture-diagram/SKILL.md) · [같은 시스템을 네 가지 질문으로 그린 예시](skills/architecture-diagram/references/examples.md)
 
 ## 경력 문서 작성
+
+[analyze-job-description](skills/analyze-job-description/SKILL.md)은 지정된 URL·Notion 공고·파일에서 요구사항과 해석을 구분하고 원문과 분석 버전을 독립적으로 추적합니다. 공고만 분석할 때는 개인 경력이 필요 없습니다. 맞춤 요청에는 전체 프로젝트의 기여와 근거를 검토해 문서별 작성 전략을 제안합니다.
 
 `career`는 명시적으로 요청할 때만 개인 Obsidian career wiki의 검토된 사실과 출처를 바탕으로 MLOps·Kubernetes·AI Platform 직무별 또는 JD 맞춤 이력서·포트폴리오 초안을 작성하는 지침입니다. Notion은 기존 수집기와 공고·지원 상태 원장, Drive는 원본·생성 문서 보관소로 유지합니다. 작성 시 [write-resume](skills/write-resume/SKILL.md)·[write-portfolio](skills/write-portfolio/SKILL.md)를 작업별로 실제 읽고 사용하며, 작성 규칙과 Typst 템플릿은 해당 번들만 기준으로 삼습니다. Drive의 종전 규칙 경로는 폐기합니다. 한국어 기본·요청 언어, 이력서·포트폴리오 A4 세로만 사용하며 다이어그램 신규·수정은 [Nika Skills architecture-diagram](skills/architecture-diagram/SKILL.md) 사용이 필수입니다.
 
