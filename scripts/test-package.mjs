@@ -48,6 +48,11 @@ try {
     }
   };
   await checkDiagram();
+  const career = join(home, '.agents/skills/career');
+  const checkCareer = async () => {
+    assert.equal(await readFile(join(career, 'SKILL.md'), 'utf8'), await readFile(join(root, 'skills/career/SKILL.md'), 'utf8'));
+  };
+  await checkCareer();
   const lookup = join(home, '.agents/skills/knowledge-lookup');
   const materials = join(home, '.agents/skills/build-learning-materials');
   assert.equal(await readFile(join(materials, 'SKILL.md'), 'utf8'), await readFile(join(root, 'skills/build-learning-materials/SKILL.md'), 'utf8'));
@@ -83,11 +88,19 @@ try {
   await rm(diagram, { recursive: true });
   await rm(lookup, { recursive: true });
   await rm(materials, { recursive: true });
+  await rm(career, { recursive: true });
   const updated = run(['update']);
   assert.equal(updated.status, 0, updated.stderr);
   const statuses = JSON.parse(run(['status']).stdout);
   await checkDiagram();
-  assert.deepEqual(statuses.map(s => s.name).sort(), ['architecture-diagram', 'build-learning-materials', 'knowledge-lookup', 'learning-capture']);
+  assert.deepEqual(statuses.map(s => s.name).sort(), ['architecture-diagram', 'build-learning-materials', 'career', 'knowledge-lookup', 'learning-capture']);
+  await checkCareer();
+  const originalCareer = await readFile(join(career, 'SKILL.md'), 'utf8');
+  await writeFile(join(career, 'SKILL.md'), 'local career customization');
+  assert.equal(JSON.parse(run(['status']).stdout).find(s => s.name === 'career').state, 'modified');
+  assert.equal(run(['update']).status, 1);
+  assert.equal(await readFile(join(career, 'SKILL.md'), 'utf8'), 'local career customization');
+  await writeFile(join(career, 'SKILL.md'), originalCareer);
   assert.equal(await readFile(join(materials, 'SKILL.md'), 'utf8'), await readFile(join(root, 'skills/build-learning-materials/SKILL.md'), 'utf8'));
   assert.equal(await readFile(join(course, 'source/lesson.json'), 'utf8'), originalDraft);
   // Installed authoring assets receive the same local-edit protection as skills.

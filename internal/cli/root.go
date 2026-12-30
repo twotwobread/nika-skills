@@ -25,7 +25,7 @@ func newRootCommandWithResolver(version string, resolver hostpath.Resolver) *cob
 	cmd := &cobra.Command{
 		Use:           "nika-skills",
 		Short:         "Install and update Nika\u0027s shared agent skills",
-		Long:          "Nika Skills distributes shared skills for pi and Codex. Use init (or wiki init) to install the bundled capture, lookup, learning-materials and architecture-diagram skills and connect a local vault; status and update manage installed skill files. Diagram and learning-materials authoring work without a vault.",
+		Long:          "Nika Skills distributes shared skills for pi and Codex. Use init (or wiki init) to install the bundled capture, lookup, learning-materials, architecture-diagram and career skills and connect a local vault; status and update manage installed skill files. Diagram and learning-materials authoring work without a vault. Career workflows are opt-in and require a user-designated career root; installation does not collect career data or submit applications.",
 		Version:       version,
 		SilenceErrors: true,
 		SilenceUsage:  true,
