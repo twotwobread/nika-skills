@@ -6,6 +6,33 @@
 
 기준은 개인 Obsidian career wiki의 검토된 사실이다. Notion의 기존 수집기와 공고·지원 상태 원장을 대체하지 않는다. Drive 원본·Typst 규칙·제출본을 변경하지 않는다. 기반 `SKILL.md`의 경로·승인 계약을 따른다.
 
+## 로컬 원본 어댑터
+
+승인된 원본 전용 폴더와 로컬 Git 저장소는 `scripts/observe.mjs`로 조사할 수 있다. 다음은 저장소 밖 비공개 파일 `sources.json` 예시다. 경로는 절대 경로, scope는 영문·숫자·밑줄·하이픈으로 구성한 고유 이름이다. 한 번 지정한 scope를 다른 폴더에 재사용하지 않는다.
+
+```json
+[
+  {"type":"files","scope":"posts","source":"blog","path":"/private/blog/_posts","extensions":[".md"],"originalsOnly":true},
+  {"type":"files","scope":"notes","source":"drive","path":"/private/drive/originals","extensions":[".pdf",".md"],"originalsOnly":true},
+  {"type":"git","scope":"serving","path":"/private/code/serving","authors":["Example <user@example.invalid>"]}
+]
+```
+
+- `files`는 지정한 폴더 바로 아래의 일반 파일만 읽는다. 확장자 대소문자를 구분하고 숨김 파일, 하위 폴더, 심볼릭 링크를 건너뛴다. 파일 내용의 SHA-256을 revision으로 쓰고 원문은 내보내지 않는다. 이름 변경은 신규 항목으로 잡히며 삭제를 추정하지 않는다. 동기화된 Drive 사본은 클라우드 최신성을 별도로 확인한다.
+- `originalsOnly`는 호출자가 직접 확인한 선언이다. 산출물이 섞인 폴더에서는 사용하지 않는다. 생성 파일이 섞여 있거나 Drive 고유 ID가 필요하면 개별 항목을 구별하는 다른 어댑터를 사용한다.
+- `git`은 로컬 저장소 루트에서 모든 ref의 비병합 커밋 중 저장소별로 허용한 원본 author와 정확히 일치하는 것만 내보낸다. 커밋 본문은 수집하지 않는다. 확인한 author 문자열을 아래 비교 단계의 비공개 JSON 배열에도 포함한다. 이중 검사로 다른 저장소에만 승인된 별칭을 분리한다. 이력 출력이 32 MiB를 넘으면 실패하므로 대형 저장소에는 범위가 제한된 어댑터를 쓴다.
+- 두 방식 모두 locator가 `scope/파일명` 또는 `scope/커밋해시`다. 비공개 설정에서 scope를 찾아 원본을 대조한다. 다른 소스는 아래 입력 계약을 구현하면 된다.
+
+저장소 루트에서 다음처럼 실행한다. 설치본은 스킬 디렉터리에 맞게 실행 경로를 바꾼다. 첫 실행은 `--previous`와 그 값을 생략한다.
+
+```bash
+set -o pipefail
+node skills/career/scripts/observe.mjs "$SOURCES_JSON" |
+  node skills/career/scripts/evidence.mjs --authors "$AUTHORS_JSON" --previous "$PREVIOUS_JSON"
+```
+
+승인된 비공개 환경에서만 실행하고 표준 출력을 공개 로그에 남기지 않는다. 일부 출처가 실패하면 이전 스냅샷을 유지한다.
+
 ## 입력 계약
 
 각 관측은 객체이며 `source`, `id`, `revision`, `locator`는 공백만이 아닌 문자열로 필수다. 문자열을 잘라내거나 대소문자를 바꾸지 않는다.
