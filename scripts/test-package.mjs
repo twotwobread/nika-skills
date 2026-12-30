@@ -41,6 +41,13 @@ try {
   for (const file of ['SKILL.md', 'binding.json', 'scripts/capture.mjs', '.nika-skills.json', 'references/session-guidance.md']) {
     assert.ok((await stat(join(skill, file))).isFile());
   }
+  const diagram = join(home, '.agents/skills/architecture-diagram');
+  const checkDiagram = async () => {
+    for (const file of ['SKILL.md', 'references/examples.md']) {
+      assert.equal(await readFile(join(diagram, file), 'utf8'), await readFile(join(root, 'skills/architecture-diagram', file), 'utf8'));
+    }
+  };
+  await checkDiagram();
   const lookup = join(home, '.agents/skills/knowledge-lookup');
   const materials = join(home, '.agents/skills/build-learning-materials');
   assert.equal(await readFile(join(materials, 'SKILL.md'), 'utf8'), await readFile(join(root, 'skills/build-learning-materials/SKILL.md'), 'utf8'));
@@ -73,12 +80,14 @@ try {
   manifest.files['SKILL.md'] = createHash('sha256').update(priorSkill).digest('hex');
   await writeFile(join(skill, 'SKILL.md'), priorSkill);
   await writeFile(manifestPath, JSON.stringify(manifest));
+  await rm(diagram, { recursive: true });
   await rm(lookup, { recursive: true });
   await rm(materials, { recursive: true });
   const updated = run(['update']);
   assert.equal(updated.status, 0, updated.stderr);
   const statuses = JSON.parse(run(['status']).stdout);
-  assert.deepEqual(statuses.map(s => s.name).sort(), ['build-learning-materials', 'knowledge-lookup', 'learning-capture']);
+  await checkDiagram();
+  assert.deepEqual(statuses.map(s => s.name).sort(), ['architecture-diagram', 'build-learning-materials', 'knowledge-lookup', 'learning-capture']);
   assert.equal(await readFile(join(materials, 'SKILL.md'), 'utf8'), await readFile(join(root, 'skills/build-learning-materials/SKILL.md'), 'utf8'));
   assert.equal(await readFile(join(course, 'source/lesson.json'), 'utf8'), originalDraft);
   // Installed authoring assets receive the same local-edit protection as skills.
