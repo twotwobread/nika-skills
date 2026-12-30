@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"sort"
 	"testing"
 
 	"github.com/twotwobread/nika-skills/internal/resources"
@@ -38,11 +39,13 @@ func TestSkillLifecycleAndWikiAlias(t *testing.T) {
 	if err := json.Unmarshal(output, &statuses); err != nil {
 		t.Fatal(err)
 	}
-	if code != 0 || len(statuses) != 4 {
+	wantNames := []string{"architecture-diagram", "build-learning-materials", "career", "knowledge-lookup", "learning-capture"}
+	if code != 0 || len(statuses) != len(wantNames) {
 		t.Fatalf("status: %d %s", code, output)
 	}
-	for _, s := range statuses {
-		if s.State != "current" {
+	sort.Slice(statuses, func(i, j int) bool { return statuses[i].Name < statuses[j].Name })
+	for i, s := range statuses {
+		if s.Name != wantNames[i] || s.State != "current" {
 			t.Fatalf("skill not current: %+v", s)
 		}
 	}
