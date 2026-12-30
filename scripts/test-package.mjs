@@ -50,15 +50,15 @@ try {
   await checkDiagram();
   const career = join(home, '.agents/skills/career');
   const checkCareer = async () => {
-    for (const file of ['SKILL.md', 'assets/portrait.typ', 'assets/components.typ']) {
+    for (const file of ['SKILL.md', 'assets/portrait.typ', 'assets/components.typ', 'assets/project-template.md']) {
       assert.equal(await readFile(join(home, '.agents/skills/write-portfolio', file), 'utf8'), await readFile(join(root, 'skills/write-portfolio', file), 'utf8'));
     }
     for (const file of ['SKILL.md', 'assets/resume.typ']) {
       assert.equal(await readFile(join(home, '.agents/skills/write-resume', file), 'utf8'), await readFile(join(root, 'skills/write-resume', file), 'utf8'));
     }
     for (const file of [
-      'SKILL.md', 'scripts/bundle.mjs', 'scripts/observe.mjs', 'scripts/evidence.mjs', 'scripts/jobs.mjs',
-      'references/evidence.md', 'references/author.md', 'references/jobs.md',
+      'SKILL.md', 'scripts/bundle.mjs', 'scripts/render.mjs', 'scripts/observe.mjs', 'scripts/evidence.mjs', 'scripts/jobs.mjs',
+      'references/render.md', 'references/evidence.md', 'references/author.md', 'references/jobs.md',
       ...['brief', 'evidence', 'portfolio', 'resume', 'review'].map(name => `assets/author-${name}.md`)
     ]) {
       assert.equal(await readFile(join(career, file), 'utf8'), await readFile(join(root, 'skills/career', file), 'utf8'));

@@ -1,7 +1,7 @@
 # 포트폴리오 초안 — {{ROLE}}
 
 > 내부 검토용 / {{STATUS}} / {{VERSION}}
-> 생성본은 초안·Master·직무별·JD별·제출본 모두 Drive `career/portfolio/{master,roles/<role>,applications/<job>}/<version>/`에 신규 저장한다. Typst 원본·의존 파일·다이어그램·PDF도 포함한다. Vault에는 근거·검토 기록과 검증한 버전 링크만 남긴다. 기존 파일 수정·공유·자동삭제 금지. Notion은 실제 제출 버전만 별도 승인 후 연결한다.
+> 임시 근거 정리 양식이며 제출 서식이 아니다. 실제 작성 규칙·Typst 템플릿은 [write-portfolio](../../write-portfolio/SKILL.md)만 기준으로 삼는다. 한국어 기본·요청 언어, A4 세로만 사용한다. 저장·버전·공개 경계는 [career 계약](../SKILL.md)을 따른다.
 > 제출용에는 내부 근거·비공개 정보·작성 안내를 제거한다. 아래 사례 단위를 반복한다.
 
 ## 사례: {{PROJECT}}
@@ -37,7 +37,7 @@
 
 ### 구조·흐름 시각화
 
-[필요할 때 architecture-diagram 스킬 사용. 실제 구현 / 당시 대안 / 향후 제안을 구분하고 범례·설명 추가. 생성 여부와 검수 상태 기록]
+[신규·수정 시 Nika Skills의 architecture-diagram 스킬 필수: ../../architecture-diagram/SKILL.md. 실제 구현 / 당시 대안 / 향후 제안을 구분하고 범례·설명 추가. 생성 여부와 검수 상태 기록]
 
 ### 결과와 검증 조건
 

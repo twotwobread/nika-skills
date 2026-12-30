@@ -4,7 +4,7 @@
 
 `../scripts/evidence.mjs`는 Node 22 ESM·표준 라이브러리만 사용하는 비교 CLI다. 승인된 어댑터의 JSON 배열을 stdin으로 읽고, 선택적 이전 스냅샷·author 목록 파일을 읽어 결과 JSON을 stdout으로 반환한다. 수집·네트워크 호출·파일 저장·스케줄 등록·지원·외부 쓰기는 하지 않는다. 경력 사실 승인이나 author 본인 확인을 자동화하지 않는다.
 
-기준은 개인 Obsidian career wiki의 검토된 사실이다. Notion의 기존 수집기와 공고·지원 상태 원장을 대체하지 않는다. Drive 원본·Typst 규칙과 모든 생성 이력서·포트폴리오를 변경하지 않는다. 생성 문서의 기준 저장 위치는 `career/{resume,portfolio}/{master,roles/<role>,applications/<job>}/<version>/`이며 초안·Master·직무별·JD별·제출본, Typst 원본·의존 파일·PDF 모두 포함한다. Vault에는 경력 지식·근거·검토 기록과 검증한 버전별 Drive 링크만 둔다. 기반 `SKILL.md`의 경로·승인 계약을 따른다.
+기준은 개인 Obsidian career wiki의 검토된 사실이다. Notion의 기존 수집기와 공고·지원 상태 원장을 대체하지 않는다. Drive 원본과 기존 생성 문서를 변경하지 않는다. 작성 규칙·Typst 템플릿은 작업별 번들 스킬만 기준으로 삼고 생성 문서의 저장은 [career 경로 계약](../SKILL.md)을 따른다. Vault에는 경력 지식·근거·검토 기록과 검증한 버전별 Drive 링크만 둔다. 기반 `SKILL.md`의 경로·승인 계약을 따른다.
 
 ## 로컬 원본 어댑터
 
@@ -53,7 +53,7 @@ node skills/career/scripts/observe.mjs "$SOURCES_JSON" |
 
 ### 생성본 재수집 차단
 
-어댑터는 출처의 생성 메타데이터와 승인된 원본 범위를 확인해야 한다. 생성 위키·요약·이력서·포폴·Typst 렌더 결과·제출본은 `generated: true`로 전달하거나 수집 전에 제외한다. Drive의 `career/resume/`, `career/portfolio/` 전체와 Vault의 검토 기록 `drafts/`, `applications/`, 생성 `wiki/`를 원본 수집 범위에 섞지 않는다. 이전 Vault 산출물이 남아 있어도 자동 이전·삭제하지 않는다. Drive에 있다는 이유만으로 원본이 되는 것은 아니다. 판단할 수 없으면 `generated`를 생략해 보류한다. CLI는 내용을 분석하거나 URL만으로 원본 여부를 추정하지 않는다. 잘못 표시된 `false`를 탐지하는 도구가 아니므로 어댑터 검토가 필수다.
+어댑터는 출처의 생성 메타데이터와 승인된 원본 범위를 확인해야 한다. 생성 위키·요약·이력서·포폴·Typst 렌더 결과·제출본은 `generated: true`로 전달하거나 수집 전에 제외한다. Drive의 `career/documents/`, `career/job-applications/` 전체와 Vault의 검토 기록 `drafts/`, 생성 `wiki/`를 원본 수집 범위에 섞지 않는다. 이전 Vault 산출물이 남아 있어도 자동 이전·삭제하지 않는다. Drive에 있다는 이유만으로 원본이 되는 것은 아니다. 판단할 수 없으면 `generated`를 생략해 보류한다. CLI는 내용을 분석하거나 URL만으로 원본 여부를 추정하지 않는다. 잘못 표시된 `false`를 탐지하는 도구가 아니므로 어댑터 검토가 필수다.
 
 ### Git author
 
