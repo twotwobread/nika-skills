@@ -62,16 +62,23 @@
 })
 
 // 프로젝트마다 독립된 작업·그림·표 번호와 머리말을 사용한다.
+#let padded(n)=if n < 10 { "0"+str(n) } else { str(n) }
+#let page-numbers()=context [#padded(counter(page).get().first()) / #padded(counter(page).final().first())]
 #let task-no=counter("portfolio-task")
 #let diagram-no=counter("portfolio-diagram")
 #let table-no=counter("portfolio-table")
+// 기존 호출과 호환되도록 person 인자는 유지한다. 작성자는 꼬리말에만 둔다.
 #let chapter(name,person,body)={
-  set page(header:[
-    #text(9pt,green,weight:"bold",name)
-    #h(1fr)
-    #text(9pt,gray)[#person · 기술 포트폴리오]
-  ])
+  set page(header:context {
+    let starts=query(metadata.where(value:"portfolio-start"))
+    if not starts.any(m=>m.location().page()==here().page()) {
+      text(11pt,gray,weight:"medium",name)
+      v(3pt)
+      rule
+    }
+  })
   set list(marker:text(black)[•],body-indent:9pt,spacing:8pt)
+  metadata("portfolio-start")
   task-no.update(0)
   diagram-no.update(0)
   table-no.update(0)
@@ -79,7 +86,26 @@
 }
 #let task(t,repeat:false)={
   if not repeat { task-no.step() }
-  title(context task-no.display("01"),t)
+  block(sticky:true,above:18pt,below:14pt)[
+    #if not repeat { metadata((kind:"portfolio-task",name:t)) }
+    #title(context padded(task-no.get().first()),t)
+  ]
+}
+// 다음 프로젝트 경계까지 실제 작업 시작 위치에서 번호·제목·쪽을 읽는다.
+#let work-index()=context {
+  sub[주요 작업]
+  for m in query(selector(metadata).after(here())) {
+    let item=m.value
+    if item=="portfolio-start" { break }
+    if type(item)!=dictionary or item.at("kind",default:none)!="portfolio-task" { continue }
+    let dest=m.location()
+    block(width:100%,above:0pt,below:0pt,inset:(y:5pt),breakable:false,
+      link(dest,grid(columns:(26pt,1fr,32pt),
+        text(11pt,green,weight:"bold",padded(task-no.at(dest).first())),
+        text(11pt,navy,item.name),
+        align(right,text(10pt,gray,str(counter(page).at(dest).first())+"p"))))
+    )
+  }
 }
 #let illustration(t)={
   diagram-no.step()

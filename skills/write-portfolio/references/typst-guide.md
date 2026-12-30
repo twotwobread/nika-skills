@@ -11,7 +11,9 @@
 
 | 기능 | 함수 |
 |---|---|
-| 프로젝트 | `chapter(name,person,body)` 블록마다 새 페이지·머리말·검은 불릿 및 작업·그림·표 카운터 초기화 |
+| 프로젝트 | `chapter(name,person,body)` 블록마다 새 페이지·검은 불릿 및 작업·그림·표 카운터 초기화. 제목과 같은 name을 넘기면 두 번째 장부터 머리말에 표시 |
+| 주요 작업 | 독립 소개 끝에 `#work-index()`와 `#pagebreak()` 사용. 다음 프로젝트 전까지 작업 시작 위치를 자동 수집해 링크 생성. 시작 쪽은 `2p`·`10p` 형식. 반복 제목은 제외 |
+| 쪽 번호 | 꼬리말에서 `#page-numbers()` 사용. 첫 아홉 쪽만 0으로 채움 |
 | 자동 번호 | `task(t)`, 같은 작업 다음 장은 `task(repeat:true,t)`, `illustration(t)`, `comparison(t)` |
 | 세로 제목·본문 | `title(n,t)`, `sub(t)`, `meta(a,b)`, `note(t)` |
 | 강조·표·코드 | `hi(t)`, `tab(cols,..cells)`, `code(tag,caption,body)` |
