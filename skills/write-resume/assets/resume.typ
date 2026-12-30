@@ -1,6 +1,11 @@
 // 독립 가상 예시. 모든 내용은 작성법 시연용이며 실제 경력이 아닙니다.
 #let person = "가상 지원자"
 #let position = "AI Platform Engineer"
+// 공개 승인된 제출용 주소로 교체. 없는 링크는 none으로 설정
+#let email = "sample@example.invalid"
+#let github = "https://example.invalid/github"
+#let blog = "https://example.invalid/blog"
+#let portfolio = "https://example.invalid/portfolio"
 #let compact = false
 #let language = "ko"
 // Noto Sans CJK KR Regular / Bold 설치 후 typst compile 명령으로 출력
@@ -49,42 +54,54 @@
   #pagebreak()
   #title[주요 프로젝트]
 ]
-#let strength(label, example) = block(above: 11pt, breakable: false)[
-  #grid(columns: (14pt, 1fr), text(teal)[•], [
-    #text(11pt, ink, weight: "bold", label)
-    #v(8pt)
-    #set par(leading: 7pt)
-    #example
-  ])
-]
+#let strength(label, example) = block(above: 10pt, breakable: false,
+  grid(columns: (103pt, 1fr), text(11pt, ink, weight: "bold", label), example))
+#let portfolio-link(label) = link(portfolio, text(10.5pt, teal, weight: "bold")[#label ↗])
+#let contacts() = text(10.5pt, gray, (
+  if email != none { link("mailto:" + email, email) },
+  if github != none { link(github)[GitHub] },
+  if blog != none { link(blog)[개인 기술 블로그] },
+  if portfolio != none { portfolio-link[기술 포트폴리오] },
+).filter(item => item != none).join(h(16pt)))
+#let featured() = if portfolio == none {
+  title[대표 프로젝트]
+} else {
+  block(above: 20pt, below: 13pt, sticky: true,
+    grid(columns: (auto, 1fr, auto), column-gutter: 10pt, align: horizon,
+      text(16pt, teal, weight: "bold")[대표 프로젝트], rule,
+      portfolio-link[기술 포트폴리오 보기]))
+}
+#let detail(url, label) = block(above: 8pt, inset: (left: 19pt),
+  text(10pt, teal, link(url)[#label ↗]))
 
 #text(25pt, ink, weight: "bold", person)#h(18pt)#text(15pt, teal, weight: "bold", position)
 #v(16pt)
-#text(10.5pt, gray)[#link("mailto:sample@example.invalid")[가상 연락처] #h(20pt) #link("https://example.invalid/portfolio")[가상 포트폴리오]]
+#contacts()
 #title[소개]
 #if compact [
 가상 도서 분류 실험의 입력 검증을 구현했습니다.
 잘못된 입력의 처리 범위를 명시하고 합성 자료로 확인했습니다.
 ] else [
-#strength([입력 조건을 명시합니다.], [가상 도서 분류 실험에서 누락 필드의 처리 규칙을 정의했습니다.])
-#strength([변경의 한계를 함께 기록합니다.], [가상 예약 도구의 재전송 검증 결과와 미검증 동시성 조건을 분리했습니다.])
+도서 분류 실험과 예약 도구를 개발하며 입력 오류와 요청 재전송에 대응했습니다.
+#strength([입력 오류 격리], [도서 정보가 누락된 행을 분리해 나머지 도서의 분류를 계속합니다.])
+#strength([중복 기록 방지], [예약 요청을 다시 받으면 식별자로 기존 기록을 확인합니다.])
 ]
 #title[경력]
 #dated([#text(12pt, ink, weight: "bold")[가상 종이별 연구소] · 실습 개발자], [2041.02 – 2042.05])
-#title[주요 프로젝트]
+#featured()
 #entry([가상 도서 분류 실험], [2042.01 – 2042.04], [Python · CSV],
-  [합성 도서 목록을 분류하는 교육용 실험입니다.],
+  [사서가 도서 목록을 일괄 분류하고 입력 오류가 있는 도서만 따로 검토할 수 있는 교육용 도구입니다.],
   [가상 학습 팀 · 입력 검증 담당], first: true)
-#result[입력 검증과 오류 격리]
-#point[누락 필드를 먼저 검사하고 오류 행을 별도 결과로 분리]
-#point[전체 중단 방식과 비교하여 정상 행 처리 지속을 선택하되 오류 검토 부담을 기록]
-#point[합성 입력으로 정상·누락·빈 파일 동작 확인. 운영 효과는 미측정]
-#v(14pt)
+#result[입력 오류가 있는 행을 분리해 도서 분류 중단 방지]
+#point[필수 항목이 누락된 행 하나로 전체 파일 처리가 중단되는 현상 확인]
+#point[정상 행의 재처리를 피하기 위해 필수 항목을 먼저 검사하고 오류 행을 검토 목록에 저장]
+#point[합성 데이터 100건 중 누락 5건을 분리하고 *정상 95건 모두 분류* 확인]
+#title[주요 프로젝트]
 #entry([가상 예약 연습 도구], [2041.04 – 2041.08], [JavaScript · SQLite],
-  [요청 재전송 동작을 학습하는 가상 도구입니다.],
+  [학생이 실습실을 예약하고 재시도한 신청의 처리 결과를 확인하는 가상 도구입니다.],
   [개인 학습 · 저장 로직 담당], first: true)
-#result[동일 요청 식별]
-#point[요청 식별자를 저장해 순차 재전송 시 중복 기록 방지]
-#point[동시 요청은 검증하지 않아 운영 안정성 성과에서 제외]
+#result[예약 요청 식별자로 재전송 시 중복 기록 방지]
+#point[요청 식별자가 같으면 기존 예약을 조회해 결과를 반환하도록 저장 로직 변경]
+#point[동일한 요청을 순차적으로 3회 전송해 *예약 1건 유지* 확인]
 #title[학력 · 교육]
 #info([교육], [가상 소프트웨어 설계 과정], [2040.09 수료])
