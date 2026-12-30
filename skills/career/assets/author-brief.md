@@ -2,7 +2,7 @@
 
 - 문서 상태: {{STATUS}}
 - 목표 직무: {{ROLE}}
-- JD 읽기용 스냅샷: {{JD}}
+- JD 원문 URL·스냅샷·분석 버전: {{JD}} [범용은 생략, 원문 미확보는 잠정 분석]
 - JD 출처·조회 시점·버전: [승인된 개인 루트에서만 기입]
 - 언어·독자·분량: [한국어 기본·요청 언어; 이력서·포트폴리오 A4 세로만]
 - 본인 author 확인: {{AUTHOR}}
@@ -21,13 +21,16 @@
 | Timeline.md: 기간·역할 | [입력 참조] | [확인 필요] |
 | Competencies.md: 역량·사례 | [입력 참조] | [확인 필요] |
 | projects/ 및 profile/의 검토된 사실 | [입력 참조] | [확인 필요] |
+| Drive 공통 프로필 | [원문 참조·기준 시점] | [항목별 ID와 증빙 확인 상태] |
+| [전체 목록](../references/inventory.md) | [위키 프로젝트·경험 및 프로필 항목 수] | [선별 전 원본 대조] |
 | 작성 규칙·Typst 템플릿 | [write-resume](../../write-resume/SKILL.md) / [write-portfolio](../../write-portfolio/SKILL.md)의 번들·버전 | [작업별 실제 읽기·기존 렌더 도구 확인] |
 
 ## 산출물 합의
 
 - Vault: brief / evidence / review 및 검증한 버전별 Drive 링크만
 - Drive: 공통 코드를 인라인한 독립 `.typ`·`.pdf` 한 쌍, 버전 파일명으로 신규 저장
-- Markdown 초안: 승인된 로컬 임시 용도만
+- 승인된 Drive 내부 기록: [해당 시 JD 스냅샷과 분석을 독립 버전으로 보관]
+- 이력서·포트폴리오 Markdown 초안: 승인된 로컬 임시 용도만
 - 원격 동기화·파일 및 버전 링크 검증: [미확인; 로컬 존재만으로 완료 금지]
 - 다이어그램: [신규·수정 시 Nika Skills의 architecture-diagram 필수: ../../architecture-diagram/SKILL.md]
 - 지정 Drive 신규 저장과 공유·제출·Notion 변경: 별도 작업·승인으로 구분
