@@ -7,8 +7,10 @@
 - 언어·독자·분량: [사용자 지정]
 - 본인 author 확인: {{AUTHOR}}
 - author 적용 출처·공동 작업의 본인 범위: [확인 필요]
-- career 루트·읽기 범위·로컬 신규 생성 동의: [사용자 확인 필요; 자동 추정 금지]
-- 새 출력 상대 경로: `drafts/<새 작업명>/`
+- Vault career 루트·읽기 및 근거·검토 기록 범위: [사용자 확인 필요; 자동 추정 금지]
+- 생성 요청의 지정 Drive 신규 저장 범위: `career/{resume,portfolio}/{master,roles/<role>,applications/<job>}/<version>/`
+- 로컬 임시 생성·렌더 범위: [필요 시 확인; 기준 저장소 아님]
+- Vault 검토 기록 상대 경로: `drafts/<새 작업명>/` [이력서·포폴 사본 금지]
 - 제외 정보·공개 허용 범위: [사용자 확인 필요]
 
 ## 입력 연결
@@ -23,8 +25,12 @@
 
 ## 산출물 합의
 
-- Markdown: brief / evidence / resume / portfolio / review
-- Typst·PDF: [선택; 신규 파일·부수 쓰기 범위 별도 확인]
+- Vault: brief / evidence / review 및 검증한 버전별 Drive 링크만
+- Drive: 모든 생성 resume / portfolio Markdown (초안·Master·직무별·JD별·제출본)
+- Typst 원본·의존 파일·PDF: [선택; 동일 Drive 새 버전 묶음에 보관, 부수 쓰기 범위 확인]
+- 원격 동기화·파일 및 버전 링크 검증: [미확인; 로컬 존재만으로 완료 금지]
 - 다이어그램: [필요 여부; architecture-diagram 사용]
-- 외부 쓰기·실제 지원: 수행하지 않음
+- 지정 Drive 신규 저장과 공유·제출·Notion 변경: 별도 작업·승인으로 구분
+- Notion 문서 연결: 실제 제출 버전만, 별도 승인 후
+- 기존 파일 수정·공유·이전 파일 자동삭제: 금지
 - 기존 파일과 이름 충돌: 새 버전 경로를 제안하고 확인

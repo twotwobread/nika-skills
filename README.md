@@ -16,9 +16,11 @@
 
 ## 경력 문서 작성
 
-`career`는 명시적으로 요청할 때만 개인 Obsidian career wiki의 검토된 사실과 출처를 바탕으로 MLOps·Kubernetes·AI Platform 직무별 또는 JD 맞춤 이력서·포트폴리오 초안을 작성하는 지침입니다. Notion은 기존 수집기와 공고·지원 상태 원장, Drive는 원본·Typst 규칙·제출본 기준으로 유지합니다.
+`career`는 명시적으로 요청할 때만 개인 Obsidian career wiki의 검토된 사실과 출처를 바탕으로 MLOps·Kubernetes·AI Platform 직무별 또는 JD 맞춤 이력서·포트폴리오 초안을 작성하는 지침입니다. Notion은 기존 수집기와 공고·지원 상태 원장, Drive는 원본·Typst 규칙과 모든 생성 이력서·포트폴리오의 보관 기준으로 유지합니다.
 
-사용자가 career 루트와 읽기·쓰기 범위 및 본인 author를 확인해야 합니다. 루트 아래 `projects/`, `profile/`, `applications/`, `inbox/`, `drafts/`를 사용하며 기본 출력은 `drafts/`의 새 파일입니다. 기존 파일은 덮어쓰지 않습니다. 설치는 자동 수집이나 지원 동의가 아니며, 출처·충돌·공개 범위의 수동 검토가 필요합니다. [원본 변경 감지](skills/career/references/evidence.md)와 [직무별 작성 절차](skills/career/references/author.md)를 제공합니다. [공고 중복 판별](skills/career/references/jobs.md)은 로컬 JSON만 읽습니다. 외부 쓰기와 실제 지원은 수행하지 않습니다.
+사용자가 career 루트와 읽기·쓰기 범위 및 본인 author를 확인해야 합니다. 모든 생성 이력서·포트폴리오(초안·Master·직무별·JD별·제출본, Typst 원본·의존 파일·PDF)는 사용자 Google Drive `career/{resume,portfolio}/{master,roles/<role>,applications/<job>}/<version>/`에 새 버전으로 저장합니다. Vault에는 경력 지식, 근거·검토 기록과 검증한 버전별 Drive 링크만 남깁니다. 기존 파일 수정·공유·이전 파일 자동삭제는 하지 않습니다. Notion에는 실제 제출이 확인된 버전만 연결합니다.
+
+생성 요청 범위의 지정 Drive 신규 저장은 공유·제출·Notion 변경 동의와 다릅니다. 로컬 생성과 원격 동기화를 구분하고 파일·버전 링크 검증 후 완료로 기록하며, 재시도 전 실제 반영 여부를 확인합니다. 설치는 자동 수집이나 지원 동의가 아니며 출처·충돌·공개 범위의 수동 검토가 필요합니다. [원본 변경 감지](skills/career/references/evidence.md)와 [직무별 작성·저장·재시도 절차](skills/career/references/author.md)를 제공합니다. [공고 중복 판별](skills/career/references/jobs.md)은 로컬 JSON만 읽습니다. 저장 실행 도구와 실제 지원은 별도 책임이며 문서 정책만으로 외부 작업을 수행하지 않습니다.
 
 - `$career 내가 지정할 career 루트의 검토된 근거로 MLOps 이력서 초안을 만들어 줘. 먼저 입력 범위와 저장 위치를 확인해 줘.`
 
