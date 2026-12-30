@@ -39,7 +39,7 @@ func TestSkillLifecycleAndWikiAlias(t *testing.T) {
 	if err := json.Unmarshal(output, &statuses); err != nil {
 		t.Fatal(err)
 	}
-	wantNames := []string{"architecture-diagram", "build-learning-materials", "career", "knowledge-lookup", "learning-capture", "write-portfolio", "write-resume"}
+	wantNames := []string{"analyze-job-description", "architecture-diagram", "build-learning-materials", "career", "knowledge-lookup", "learning-capture", "write-portfolio", "write-resume"}
 	if code != 0 || len(statuses) != len(wantNames) {
 		t.Fatalf("status: %d %s", code, output)
 	}

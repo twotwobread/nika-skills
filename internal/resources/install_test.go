@@ -26,10 +26,22 @@ func TestInstallRepeatableAndShared(t *testing.T) {
 		t.Fatal(err)
 	}
 	entries, err := os.ReadDir(filepath.Dir(filepath.Dir(skill)))
-	if err != nil || len(entries) != 7 || entries[0].Name() != "architecture-diagram" || entries[1].Name() != "build-learning-materials" || entries[2].Name() != "career" || entries[3].Name() != "knowledge-lookup" || entries[4].Name() != "learning-capture" || entries[5].Name() != "write-portfolio" || entries[6].Name() != "write-resume" {
-		t.Fatalf("expected one shared installation per bundled skill: %v %v", entries, err)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := []string{"analyze-job-description", "architecture-diagram", "build-learning-materials", "career", "knowledge-lookup", "learning-capture", "write-portfolio", "write-resume"}
+	if len(entries) != len(want) {
+		t.Fatalf("shared skills: got %d want %d", len(entries), len(want))
+	}
+	for i, name := range want {
+		if entries[i].Name() != name || !entries[i].IsDir() {
+			t.Fatalf("expected skill directory %s, got %s", name, entries[i].Name())
+		}
 	}
 	for _, path := range []string{
+		filepath.Join(home, ".agents/skills/analyze-job-description/SKILL.md"),
+		filepath.Join(home, ".agents/skills/analyze-job-description/assets/jd-snapshot.md"),
+		filepath.Join(home, ".agents/skills/analyze-job-description/assets/jd-analysis.md"),
 		filepath.Join(home, ".agents/skills/architecture-diagram/SKILL.md"),
 		filepath.Join(home, ".agents/skills/architecture-diagram/references/examples.md"),
 		filepath.Join(home, ".agents/skills/build-learning-materials/SKILL.md"),
