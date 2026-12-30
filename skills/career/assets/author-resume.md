@@ -1,6 +1,7 @@
 # 이력서 초안 — {{ROLE}}
 
 > 내부 검토용 / {{STATUS}} / {{VERSION}}
+> 생성본은 초안·Master·직무별·JD별·제출본 모두 Drive `career/resume/{master,roles/<role>,applications/<job>}/<version>/`에 신규 저장한다. Typst 원본·의존 파일·PDF도 포함한다. Vault에는 근거·검토 기록과 검증한 버전 링크만 남긴다. 기존 파일 수정·공유·자동삭제 금지. Notion은 실제 제출 버전만 별도 승인 후 연결한다.
 > 제출용에는 이 안내, 내부 주장 ID, 비공개 링크, 미완성 항목을 제거한다. 사용자 승인 정보만 포함한다.
 
 ## 소개
