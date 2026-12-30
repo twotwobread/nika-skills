@@ -44,36 +44,41 @@
   #v(8pt)
   #text(10.5pt, gray, role)
 ]
-#let result(body) = block(above: 17pt, sticky: true, inset: (left: 5pt),
+#let metric(body) = box(fill: rgb("#def4ed"), radius: 1.5pt, inset: (x: 2pt), outset: (y: 1pt),
+  text(teal, weight: "bold", body))
+#let result(body, first: false) = block(above: if first { 17pt } else { 27pt }, sticky: true, inset: (left: 5pt),
   grid(columns: (14pt, 1fr), text(teal, 12pt)[•], text(12pt, ink, weight: "bold", body)))
 #let point(body) = block(above: 8pt, inset: (left: 19pt),
   grid(columns: (12pt, 1fr), text(gray)[–], body))
 #let info(label, body, period) = block(above: 12pt,
   dated([#box(width: 41pt, text(10pt, ink, weight: "bold", label))#body], period))
 #let article(url, name, summary) = block(above: 10pt, breakable: false)[
-  #text(11pt, teal, weight: "bold", link(url)[#name ↗])
+  #text(11pt, teal, weight: "bold", link(url, underline[#name ↗]))
   #v(6pt)
   #text(10.5pt, ink, summary)
 ]
 #let projects() = [
   #pagebreak()
-  #title[주요 프로젝트]
+  #title[프로젝트]
 ]
-#let strength(label, example) = block(above: 10pt, breakable: false,
-  grid(columns: (103pt, 1fr), text(11pt, ink, weight: "bold", label), example))
-#let portfolio-link(label) = link(portfolio, text(10.5pt, teal, weight: "bold")[#label ↗])
+#let strength(label, example) = block(above: 7pt, breakable: false,
+  grid(columns: (103pt, 1fr), text(11pt, teal, weight: "bold", label), example))
+#let web-link(url, label) = link(url, text(teal, weight: "bold", underline(label)))
+#let portfolio-link(label) = link(portfolio,
+  box(fill: rgb("#e6f5f2"), stroke: 0.5pt + rgb("#65ada2"), radius: 3pt,
+    inset: (x: 9pt, y: 3pt), text(10.5pt, teal, weight: "bold")[#label　↗]))
 #let contacts() = text(10.5pt, gray, (
   if email != none { link("mailto:" + email, email) },
-  if github != none { link(github)[GitHub] },
-  if blog != none { link(blog)[개인 기술 블로그] },
-  if portfolio != none { portfolio-link[기술 포트폴리오] },
+  if github != none { web-link(github)[GitHub] },
+  if blog != none { web-link(blog)[개인 기술 블로그] },
+  if portfolio != none { web-link(portfolio)[기술 포트폴리오 ↗] },
 ).filter(item => item != none).join(h(16pt)))
 #let featured() = if portfolio == none {
-  title[대표 프로젝트]
+  title[프로젝트]
 } else {
   block(above: 20pt, below: 13pt, sticky: true,
     grid(columns: (auto, 1fr, auto), column-gutter: 10pt, align: horizon,
-      text(16pt, teal, weight: "bold")[대표 프로젝트], rule,
+      text(16pt, teal, weight: "bold")[프로젝트], rule,
       portfolio-link[기술 포트폴리오 보기]))
 }
 #let detail(url, label) = block(above: 8pt, inset: (left: 19pt),
@@ -87,7 +92,7 @@
 가상 도서 분류 실험의 입력 검증을 구현했습니다.
 잘못된 입력의 처리 범위를 명시하고 합성 자료로 확인했습니다.
 ] else [
-도서 분류 실험과 예약 도구를 개발하며 입력 오류와 요청 재전송에 대응했습니다.
+*도서 데이터 처리와 예약 요청 검증을 담당했습니다.*
 #strength([입력 오류 격리], [도서 정보가 누락된 행을 분리해 나머지 도서의 분류를 계속합니다.])
 #strength([중복 기록 방지], [예약 요청을 다시 받으면 식별자로 기존 기록을 확인합니다.])
 ]
@@ -95,19 +100,22 @@
 #dated([#text(12pt, ink, weight: "bold")[가상 종이별 연구소] · 실습 개발자], [2041.02 – 2042.05])
 #featured()
 #entry([가상 도서 분류 실험], [2042.01 – 2042.04], [Python · CSV],
-  [사서가 도서 목록을 일괄 분류하고 입력 오류가 있는 도서만 따로 검토할 수 있는 교육용 도구입니다.],
-  [가상 학습 팀 · 입력 검증 담당], first: true)
-#result[입력 오류가 있는 행을 분리해 도서 분류 중단 방지]
+  [도서 목록을 일괄 분류하는 교육용 도구입니다.],
+  [개발자 2명 / 입력 검증 및 오류 처리 구현], first: true)
+#result(first: true)[입력 오류가 있는 행을 분리해 도서 분류 중단 방지]
 #point[필수 항목이 누락된 행 하나로 전체 파일 처리가 중단되는 현상 확인]
-#point[정상 행의 재처리를 피하기 위해 필수 항목을 먼저 검사하고 오류 행을 검토 목록에 저장]
-#point[합성 데이터 100건 중 누락 5건을 분리하고 *정상 95건 모두 분류* 확인]
+#point[정상 행의 재처리를 피하기 위해 오류 행을 별도 검토 목록으로 분리]
+#point[합성 데이터 100건 중 누락 5건을 제외한 #metric[정상 95건 모두 분류] 확인]
+#result[오류 위치 표시로 원본 대조 절차 간소화]
+#point[검토 목록에 원본 행 번호와 누락 항목을 함께 기록]
+#point[검토자가 *원본 전체를 검색하지 않고 수정할 행을 식별*할 수 있도록 지원]
 #projects()
 #entry([가상 예약 연습 도구], [2041.04 – 2041.08], [JavaScript · SQLite],
-  [학생이 실습실을 예약하고 재시도한 신청의 처리 결과를 확인하는 가상 도구입니다.],
-  [개인 학습 · 저장 로직 담당], first: true)
-#result[예약 요청 식별자로 재전송 시 중복 기록 방지]
+  [학생용 실습실 예약 도구입니다.],
+  [개발자 1명 / 예약 저장 로직 구현], first: true)
+#result(first: true)[예약 요청 식별자로 재전송 시 중복 기록 방지]
 #point[요청 식별자가 같으면 기존 예약을 조회해 결과를 반환하도록 저장 로직 변경]
-#point[동일한 요청을 순차적으로 3회 전송해 *예약 1건 유지* 확인]
+#point[동일한 요청을 순차적으로 3회 전송해 #metric[예약 1건 유지] 확인]
 #title[기술 블로그 기고]
 #article("https://example.invalid/article")[도서 목록의 잘못된 행만 분리하기][누락 필드를 먼저 검사하고 오류 행을 별도로 돌려주는 입력 검증 방식 소개]
 #title[학력 · 자격 · 교육 · 활동]
