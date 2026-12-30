@@ -28,3 +28,16 @@ test('잘못된 입력은 개인정보 없이 실패', () => {
 test('다음 섹션이 붙어도 마지막 불릿의 서술형 종결 감지', () => {
   assert.deepEqual(inspectResume(text+'했습니다.\n학력 · 교육',links,expected),['PROSE']);
 });
+
+test('프로젝트 단일 섹션과 포트폴리오 버튼을 인식하고 본문 언급은 배제', () => {
+  const current = text.replace('대표 프로젝트', '프로젝트');
+  assert.deepEqual(inspectResume(current, links, expected), []);
+  assert.deepEqual(inspectResume(current.replace('프로젝트', '다른 프로젝트의'), links, expected), ['PORTFOLIO']);
+});
+test('선별한 작업 제목과 PDF 순서를 대조하고 줄바꿈과 동일 제목 묶음을 허용', () => {
+  const current = text + '\n • 저장\n   결과\n – 재시도 성공';
+  const tasks = [{title:'오류 격리'}, {title:'오류 격리'}, {title:'저장 결과'}];
+  assert.deepEqual(inspectResume(current, links, {...expected,tasks}), []);
+  assert.deepEqual(inspectResume(current, links, {...expected,tasks:tasks.slice().reverse()}), ['TASKS']);
+  assert.deepEqual(inspectResume(text, links, {...expected,tasks}), ['TASKS']);
+});
