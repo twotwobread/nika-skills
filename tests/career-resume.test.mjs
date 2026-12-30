@@ -41,3 +41,11 @@ test('선별한 작업 제목과 PDF 순서를 대조하고 줄바꿈과 동일 
   assert.deepEqual(inspectResume(current, links, {...expected,tasks:tasks.slice().reverse()}), ['TASKS']);
   assert.deepEqual(inspectResume(text, links, {...expected,tasks}), ['TASKS']);
 });
+
+test('링크가 있는 기고 불릿은 작업으로 세지 않고 추가 작업은 계속 탐지', () => {
+  const withArticle = text + '\n기술 블로그 기고\n • 데이터 저장\n   과정 ↗\n – 처리 과정 설명';
+  const plan = {...expected, tasks:[{title:'오류 격리'}]};
+  assert.deepEqual(inspectResume(withArticle, links, plan), []);
+  assert.deepEqual(inspectResume(withArticle.replace('과정 ↗', '과정'), links, plan), ['TASKS']);
+  assert.deepEqual(inspectResume(withArticle, links, {...plan,tasks:[...plan.tasks, {title:'데이터 저장 과정'}]}), ['TASKS']);
+});

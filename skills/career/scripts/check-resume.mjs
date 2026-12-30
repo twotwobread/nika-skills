@@ -25,7 +25,7 @@ export function inspectResume(text, links, expected) {
     const tasks = expected.tasks.map(task => normalize(task.title));
     const planned = tasks.filter((title,i) => i === 0 || tasks[i - 1] !== title);
     const printed = Array.from(text.matchAll(/^[ \t]*•[ \t]+(.+(?:\n[ \t]+(?![ \t–•])\S.*)*)\s*\n[ \t]*–[ \t]+/gmu),
-      match => normalize(match[1]));
+      match => normalize(match[1])).filter(title => !title.endsWith("↗"));
     if (!planned.length || printed.length !== planned.length
         || printed.some((title,i) => title !== planned[i])) findings.push('TASKS');
   }
