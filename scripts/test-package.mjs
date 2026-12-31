@@ -77,13 +77,15 @@ try {
     assert.deepEqual(readProfiles(), edited);
     console.log('Local Paseo Coordinator registration and edit preservation: OK');
   }
-  const diagram = join(home, '.agents/skills/architecture-diagram');
-  const checkDiagram = async () => {
-    for (const file of ['SKILL.md', 'references/examples.md']) {
-      assert.equal(await readFile(join(diagram, file), 'utf8'), await readFile(join(root, 'skills/architecture-diagram', file), 'utf8'));
+  const explanationSkills = ['architecture-diagram', 'technical-explainer'];
+  const checkExplanationSkills = async () => {
+    for (const name of explanationSkills) {
+      for (const file of ['SKILL.md', 'references/examples.md']) {
+        assert.equal(await readFile(join(shared, name, file), 'utf8'), await readFile(join(root, 'skills', name, file), 'utf8'));
+      }
     }
   };
-  await checkDiagram();
+  await checkExplanationSkills();
   const career = join(home, '.agents/skills/career');
   const checkCareer = async () => {
     for (const file of ['SKILL.md', 'assets/jd-snapshot.md', 'assets/jd-analysis.md']) {
@@ -138,7 +140,7 @@ try {
   await writeFile(join(skill, 'SKILL.md'), priorSkill);
   await writeFile(manifestPath, JSON.stringify(manifest));
   for (const name of ['verify', 'project-coordinator']) await rm(join(shared, name), {recursive: true});
-  await rm(diagram, { recursive: true });
+  for (const name of explanationSkills) await rm(join(shared, name), { recursive: true });
   await rm(lookup, { recursive: true });
   await rm(materials, { recursive: true });
   await rm(join(home, '.agents/skills/write-resume'), { recursive: true });
@@ -158,8 +160,8 @@ try {
   const summary = execFileSync(process.execPath, [join(shared, 'verify/scripts/check.mjs'), plan, results], {cwd: project, env});
   assert.deepEqual(JSON.parse(summary), { ready: true, pending: [] });
   const statuses = JSON.parse(run(['status']).stdout);
-  await checkDiagram();
-  assert.deepEqual(statuses.map(s => s.name).sort(), ['analyze-job-description', 'architecture-diagram', 'build-learning-materials', 'career', 'knowledge-lookup', 'learning-capture', 'project-coordinator', 'verify', 'write-portfolio', 'write-resume']);
+  await checkExplanationSkills();
+  assert.deepEqual(statuses.map(s => s.name).sort(), ['analyze-job-description', 'architecture-diagram', 'build-learning-materials', 'career', 'knowledge-lookup', 'learning-capture', 'project-coordinator', 'technical-explainer', 'verify', 'write-portfolio', 'write-resume']);
   await checkCareer();
   for (const file of ['verify/scripts/check.mjs', 'verify/assets/VERIFY.md', 'project-coordinator/SKILL.md',
     'project-coordinator/assets/completion-report.md']) {

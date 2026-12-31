@@ -29,6 +29,14 @@ Nika Skills `0.7.1`은 **learning-capture**, **knowledge-lookup**, **build-learn
 
 [작성 절차](skills/architecture-diagram/SKILL.md) · [같은 시스템을 네 가지 질문으로 그린 예시](skills/architecture-diagram/references/examples.md)
 
+## 기술 설명 (다음 릴리스)
+
+`technical-explainer`는 이미 아는 기술과 비교하거나 작은 사례를 따라가며 조건이 바뀌면 결과가 어떻게 달라지는지 설명합니다. Vault 없이 사용할 수 있습니다.
+
+- `$technical-explainer Kubernetes는 아는데 Terraform은 처음이야. 둘 다 선언형인데 콘솔에서 직접 바꾼 설정은 언제 되돌려?`
+
+[설명 지침](skills/technical-explainer/SKILL.md) · [대화 예시](skills/technical-explainer/references/examples.md) · [설계 근거와 한계](docs/technical-explainer.md)
+
 ## 경력 문서 작성
 
 [analyze-job-description](skills/analyze-job-description/SKILL.md)은 지정된 URL·Notion 공고·파일에서 요구사항과 해석을 구분하고 원문과 분석 버전을 독립적으로 추적합니다. 공고만 분석할 때는 개인 경력이 필요 없습니다. 맞춤 요청에는 전체 프로젝트의 기여와 근거를 검토해 문서별 작성 전략을 제안합니다.
@@ -103,6 +111,7 @@ skills/verify/              # 사용자 흐름 검증 및 결과 검사기
 skills/project-coordinator/ # 업무 위임·검증·재작업 조율
 skills/career/              # 옵트인 경력 근거 검토·이력서·포폴 작성 지침
 skills/architecture-diagram/ # 설계 다이어그램 작성·검토 지침과 예시
+skills/technical-explainer/  # 기술 설명과 실습 지침, 대화 예시
 skills/learning-capture/    # 저장 스킬·스크립트·선택적 세션 지침 예시
 skills/knowledge-lookup/    # 기존 파일 도구로 Vault를 읽는 스킬
 skills/build-learning-materials/ # 학습 설계 지침·독립형 교재 제작 도구
