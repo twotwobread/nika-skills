@@ -18,7 +18,10 @@ try {
   const home = join(temp, 'home');
   await mkdir(project); await mkdir(home);
   await writeFile(join(project, 'package.json'), JSON.stringify({ private: true }));
-  const env = { ...process.env, HOME: home, XDG_CONFIG_HOME: join(home, 'config'), npm_config_cache: join(temp, 'npm-cache') };
+  const env = {
+    ...process.env, HOME: home, XDG_CONFIG_HOME: join(home, 'config'), npm_config_cache: join(temp, 'npm-cache'),
+    npm_config_offline: 'true', npm_config_update_notifier: 'false', npm_config_audit: 'false'
+  };
   const packed = artifacts.filter(a => a.name === '@suyoung9137/nika-skills' || a.name === target.package).map(a => join(root, 'dist', a.file));
   execFileSync('npm', ['install', '--offline', '--ignore-scripts', '--no-audit', '--no-fund', ...packed], { cwd: project, env, stdio: 'inherit' });
   const version = artifacts.find(a => a.name === '@suyoung9137/nika-skills').version;
@@ -43,7 +46,7 @@ try {
   }
   const shared = join(home, '.agents/skills');
   const checkWorkflow = async () => {
-    for (const file of ['verify/SKILL.md', 'verify/references/report.md', 'verify/references/execution.md',
+    for (const file of ['verify/SKILL.md', 'verify/assets/VERIFY.md', 'verify/references/report.md', 'verify/references/execution.md',
       'verify/scripts/check.mjs', 'project-coordinator/SKILL.md', 'project-coordinator/references/paseo.md',
       'project-coordinator/references/reporting.md', 'project-coordinator/references/visualization.md',
       'project-coordinator/assets/progress-report.md', 'project-coordinator/assets/decision-report.md',
@@ -136,7 +139,7 @@ try {
   await checkDiagram();
   assert.deepEqual(statuses.map(s => s.name).sort(), ['analyze-job-description', 'architecture-diagram', 'build-learning-materials', 'career', 'knowledge-lookup', 'learning-capture', 'project-coordinator', 'verify', 'write-portfolio', 'write-resume']);
   await checkCareer();
-  for (const file of ['verify/scripts/check.mjs', 'project-coordinator/SKILL.md',
+  for (const file of ['verify/scripts/check.mjs', 'verify/assets/VERIFY.md', 'project-coordinator/SKILL.md',
     'project-coordinator/assets/completion-report.md']) {
     const path = join(shared, file);
     const original = await readFile(path);

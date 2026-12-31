@@ -42,6 +42,7 @@ func TestInstallRepeatableAndShared(t *testing.T) {
 		filepath.Join(home, ".agents/skills/analyze-job-description/SKILL.md"),
 		filepath.Join(home, ".agents/skills/analyze-job-description/assets/jd-snapshot.md"),
 		filepath.Join(home, ".agents/skills/analyze-job-description/assets/jd-analysis.md"),
+		filepath.Join(home, ".agents/skills/verify/assets/VERIFY.md"),
 		filepath.Join(home, ".agents/skills/project-coordinator/references/reporting.md"),
 		filepath.Join(home, ".agents/skills/project-coordinator/references/visualization.md"),
 		filepath.Join(home, ".agents/skills/project-coordinator/assets/progress-report.md"),

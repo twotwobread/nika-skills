@@ -2,6 +2,8 @@
 import { readFileSync, realpathSync, statSync } from 'node:fs';
 import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 
+const observedStatuses = new Set(['PASS', 'FAIL', 'INCONCLUSIVE']);
+const statuses = new Set([...observedStatuses, 'BLOCKED', 'NOT RUN']);
 const validText = value => typeof value === 'string' && value.trim().length > 0;
 const validId = value => validText(value) && value === value.trim();
 
@@ -26,8 +28,8 @@ function evaluate({target, required}, results, dir) {
   for (const row of results) {
     const {id, status, observed, evidence} = row;
     if (!validId(id) || seen.has(id) || row.target !== target ||
-        !['PASS', 'FAIL', 'BLOCKED', 'NOT RUN'].includes(status) ||
-        !validText(observed) || (['PASS', 'FAIL'].includes(status) && !hasEvidence(dir, evidence))) {
+        !statuses.has(status) ||
+        !validText(observed) || (observedStatuses.has(status) && !hasEvidence(dir, evidence))) {
       throw new Error(`Invalid, repeated or stale observation at row ${seen.size + 1}`);
     }
     seen.add(id);

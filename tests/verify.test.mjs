@@ -52,3 +52,9 @@ test('a file reference must resolve to a non-empty regular file in the report di
     await check(t, [install, {...retry, evidence}], 2);
   }
 });
+
+test('conflicting runs require evidence and stay pending without counting as a confirmed defect', async t => {
+  const disputed = {...retry, status:'INCONCLUSIVE', observed:'first run lost the note, retry kept it'};
+  await check(t, [install, disputed], 1, {ready:false, pending:[{id:'retry', status:'INCONCLUSIVE'}]});
+  await check(t, [install, {...disputed, evidence:undefined}], 2);
+});

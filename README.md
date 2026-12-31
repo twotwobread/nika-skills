@@ -16,6 +16,8 @@
 
 - `$project-coordinator 현재 기록만 보고 복습 기능의 변경 전후를 그려 줘. 실패·미검증 항목과 내가 결정할 일을 알려 줘.`
 
+일반 검증은 변경된 동작과 관련 경계를 직접 확인하고 짧게 보고합니다. 다른 프로젝트에는 [실행 안내 양식](skills/verify/assets/VERIFY.md)을 참고해 패키지별 `docs/VERIFY.md`에 재현한 방법을 남길 수 있습니다. 독립 검증 인계에는 JSON 검사기를 사용하며, 같은 조건의 결과가 엇갈리면 `INCONCLUSIVE`로 보류합니다.
+
 [이 저장소에서 실행하기](docs/VERIFY.md) · [계획과 결과의 JSON 형식](skills/verify/references/report.md)
 
 ## 아키텍처 다이어그램
