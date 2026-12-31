@@ -16,7 +16,7 @@ Node.js 22 이상 필요. Go·mise·저장소 clone은 최종 사용자에게 �
 WSL Linux x64와 macOS arm64에서 같은 메인 명령을 사용합니다.
 
 ```bash
-npx @suyoung9137/nika-skills@0.7.2 init
+npx @suyoung9137/nika-skills@0.8.0 init
 ```
 
 `wiki init`은 `init`과 같은 Vault 연결 진입점입니다. `status`는 설치 상태를 JSON으로 출력하고 `update`는 실행 중인 패키지의 스킬로 갱신합니다. 최신 배포본을 적용하려면 `npx @suyoung9137/nika-skills@latest update`를 사용합니다. 로컬 수정·기기별 설정·사용자 템플릿은 보존합니다. [마이그레이션](https://github.com/twotwobread/nika-skills/blob/main/docs/migration.md) 참고.
@@ -65,8 +65,8 @@ mise exec -- npm run test:package
 ```bash
 target="$(node -p 'process.platform + "-" + process.arch')"
 npm install --offline --ignore-scripts --no-audit --no-fund \
-  "/absolute/path/to/dist/suyoung9137-nika-skills-${target}-0.7.2.tgz" \
-  /absolute/path/to/dist/suyoung9137-nika-skills-0.7.2.tgz
+  "/absolute/path/to/dist/suyoung9137-nika-skills-${target}-0.8.0.tgz" \
+  /absolute/path/to/dist/suyoung9137-nika-skills-0.8.0.tgz
 npx --offline --no-install nika-skills --version
 npx --offline --no-install nika-skills init
 ```
