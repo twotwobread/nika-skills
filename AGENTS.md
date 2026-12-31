@@ -4,6 +4,8 @@
 
 ## 작업 공간과 문서
 
+- 버전 결정과 릴리스는 [버전 정책](.harness/versioning.md)을 따른다.
+
 - 조회는 기존 위치에서 한다. 독립적으로 병합할 변경은 최신 origin/main에서 Paseo CLI 전용 worktree와 브랜치를 만들고 PR 하나로 관리한다. 같은 변경은 기존 공간에서 이어간다. [작업 공간 관리](skills/project-coordinator/references/workspace-lifecycle.md)를 따른다.
 - main 병합과 npm 게시는 각각 별도 승인 범위를 확인한다. 병합 담당자는 필수 CI와 인계가 끝나면 보존 요청이 없는 해당 PR의 전용 공간과 브랜치만 안전 검사 후 정리한다. 배포 중인 후보는 보존한다.
 - [문서 관리](skills/project-coordinator/references/documentation.md)에 따라 스킬의 상세 동작은 해당 스킬에서 관리한다. README에는 사용자가 알아야 할 변경을 요약하고 소스와 배포된 버전을 구분한다.

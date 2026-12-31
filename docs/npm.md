@@ -16,7 +16,7 @@ Node.js 22 이상 필요. Go·mise·저장소 clone은 최종 사용자에게 �
 WSL Linux x64와 macOS arm64에서 같은 메인 명령을 사용합니다.
 
 ```bash
-npx @suyoung9137/nika-skills@0.7.1 init
+npx @suyoung9137/nika-skills@0.7.2 init
 ```
 
 `wiki init`은 `init`과 같은 Vault 연결 진입점입니다. `status`는 설치 상태를 JSON으로 출력하고 `update`는 실행 중인 패키지의 스킬로 갱신합니다. 최신 배포본을 적용하려면 `npx @suyoung9137/nika-skills@latest update`를 사용합니다. 로컬 수정·기기별 설정·사용자 템플릿은 보존합니다. [마이그레이션](https://github.com/twotwobread/nika-skills/blob/main/docs/migration.md) 참고.
@@ -65,8 +65,8 @@ mise exec -- npm run test:package
 ```bash
 target="$(node -p 'process.platform + "-" + process.arch')"
 npm install --offline --ignore-scripts --no-audit --no-fund \
-  "/absolute/path/to/dist/suyoung9137-nika-skills-${target}-0.7.1.tgz" \
-  /absolute/path/to/dist/suyoung9137-nika-skills-0.7.1.tgz
+  "/absolute/path/to/dist/suyoung9137-nika-skills-${target}-0.7.2.tgz" \
+  /absolute/path/to/dist/suyoung9137-nika-skills-0.7.2.tgz
 npx --offline --no-install nika-skills --version
 npx --offline --no-install nika-skills init
 ```
@@ -82,6 +82,8 @@ npx --offline --no-install nika-skills init
 - 로컬 tarball 검증은 실제 npm 레지스트리 설치·Obsidian ingest 검증과 구분
 
 ## 태그 기반 배포
+
+버전 선택과 호환성 판단은 [버전 정책](../.harness/versioning.md)을 따릅니다.
 
 `0.4.0`부터 세 패키지의 버전을 함께 올려 `main`에 반영하고, 해당 커밋에 `vX.Y.Z` 태그를 push합니다. `.github/workflows/release.yml`은 정확한 안정 버전 태그·패키지 메타데이터·깨끗한 checkout·`origin/main` 조상을 확인합니다. Linux에서 한 번 빌드한 세 tarball과 `artifacts.json`을 하나의 artifact로 업로드하고, Linux x64와 macOS arm64에서 같은 artifact를 검증합니다. 두 smoke 작업이 성공하면 `npm-release` Environment 승인 후 같은 파일을 OIDC로 발행합니다.
 
