@@ -3,20 +3,20 @@
 여러 프로젝트의 pi·Codex 세션에서 사용하는 개인 공통 스킬을 설치·업데이트하는 패키지.
 기존 Learning Wiki의 Go CLI, npm 플랫폼 패키지, CI/CD를 재사용합니다.
 
-현재 소스(다음 릴리스)는 **learning-capture**, **knowledge-lookup**, **build-learning-materials**, **architecture-diagram**, **verify**, **project-coordinator**, **analyze-job-description**, **write-resume**, **write-portfolio**, **career**를 포함합니다. npm `0.4.0`에는 learning-capture만 있습니다. 지식 조회·사전 허용된 자발적 수집은 스킬과 사용자 지침으로 연결하며, DB·서버·세션 훅·자동 ingest는 추가하지 않습니다. [가벼운 지식 활용·수집 흐름](docs/knowledge-workflow.md)과 [시각적 학습 자료 제작](docs/learning-materials.md)을 참고하세요.
+Nika Skills `0.7.1`은 **learning-capture**, **knowledge-lookup**, **build-learning-materials**, **architecture-diagram**, **verify**, **project-coordinator**, **analyze-job-description**, **write-resume**, **write-portfolio**, **career**를 포함합니다. npm `0.4.0`에는 learning-capture만 있습니다. 지식 조회·사전 허용된 자발적 수집은 스킬과 사용자 지침으로 연결하며, DB·서버·세션 훅·자동 ingest는 추가하지 않습니다. [가벼운 지식 활용·수집 흐름](docs/knowledge-workflow.md)과 [시각적 학습 자료 제작](docs/learning-materials.md)을 참고하세요.
 
 ## 실제 실행 검증과 프로젝트 총괄
 
 - `$verify 이번 업데이트를 임시 홈에 설치하고, 로컬에서 수정한 파일이 두 번째 업데이트 후에도 남는지 확인해 줘.`
 - `$project-coordinator 오답 복습을 구현하고 Paseo의 독립 세션에서 기존 점수 보존과 새로고침 후 진도를 검증해 줘. 배포는 제외해.`
 
-일반 세션에서 호출합니다. [총괄 스킬](skills/project-coordinator/SKILL.md)이 완료 조건과 검증 대상을 정하고 [검증 스킬](skills/verify/SKILL.md)이 실행 증거를 대조합니다. Paseo는 선택 사항입니다. 설치만으로 프로필, 예약 작업, 하위 세션이 생성되지 않습니다. 검증 결과 검사기는 Node.js 22 이상에서 실행합니다.
+일반 세션에서 호출합니다. [총괄 스킬](skills/project-coordinator/SKILL.md)이 완료 조건과 검증 대상을 정하고 [검증 스킬](skills/verify/SKILL.md)이 실행 증거를 대조합니다. Paseo는 선택 사항입니다. 기본 설치는 프로필을 생성하지 않습니다. 예약 작업과 하위 세션도 자동으로 시작하지 않습니다. 검증 결과 검사기는 Node.js 22 이상에서 실행합니다.
 
 총괄 세션은 작업 단계에 맞춰 [진행 보고](skills/project-coordinator/assets/progress-report.md), [의사결정 요청](skills/project-coordinator/assets/decision-report.md), [완료·인계 보고](skills/project-coordinator/assets/completion-report.md)를 작성합니다. [보고 기준](skills/project-coordinator/references/reporting.md)과 [시각화 예시](skills/project-coordinator/references/visualization.md)에 따라 단순 변경은 짧게, 복잡한 흐름은 그림과 검증 근거로 설명합니다.
 
 - `$project-coordinator 현재 기록만 보고 복습 기능의 변경 전후를 그려 줘. 실패·미검증 항목과 내가 결정할 일을 알려 줘.`
 
-일반 검증은 변경된 동작과 관련 경계를 직접 확인하고 짧게 보고합니다. 다른 프로젝트에는 [실행 안내 양식](skills/verify/assets/VERIFY.md)을 참고해 패키지별 `docs/VERIFY.md`에 재현한 방법을 남길 수 있습니다. 독립 검증 인계에는 JSON 검사기를 사용하며, 같은 조건의 결과가 엇갈리면 `INCONCLUSIVE`로 보류합니다.
+일반 검증은 변경된 동작과 관련 경계를 직접 확인하고 짧게 보고합니다. 다른 프로젝트에는 [실행 안내 양식](skills/verify/assets/VERIFY.md)을 참고해 패키지별 `docs/VERIFY.md`에 재현한 방법을 남길 수 있습니다. 독립 검증에서는 [총괄의 요청문](skills/project-coordinator/references/paseo.md#독립-검증-요청문)으로 필수 ID와 기대값을 지정합니다. 양쪽에서 JSON 검사기를 `--handoff`로 실행하며, 같은 조건의 결과가 엇갈리면 `INCONCLUSIVE`로 보류합니다.
 
 [이 저장소에서 실행하기](docs/VERIFY.md) · [계획과 결과의 JSON 형식](skills/verify/references/report.md)
 
@@ -49,16 +49,30 @@
 
 Node.js 22 이상. Linux/WSL x64와 macOS arm64 지원. 최종 사용자에게 Go·mise는 불필요합니다.
 
-새 npm 패키지 `0.4.0` 발행 후:
+npm에서 다음과 같이 실행합니다.
 
 ```bash
-npx @suyoung9137/nika-skills@0.4.0 init
+npx @suyoung9137/nika-skills@0.7.1 init
 # 비대화형
-npx @suyoung9137/nika-skills@0.4.0 wiki init --vault "$HOME/Documents/LearningWiki" --create
+npx @suyoung9137/nika-skills@0.7.1 wiki init --vault "$HOME/Documents/LearningWiki" --create
 ```
 
 수집·조회 스킬을 위한 init의 기존 Vault 연결 마법사를 유지합니다. 학습 자료 제작과 다이어그램 작성에는 Vault나 binding이 필요하지 않지만, 이번 변경에서 별도의 Vault 없는 번들 설치 명령을 추가하지는 않습니다.
 `wiki init`은 동일 기능의 명시적 진입점입니다. `--plugin`은 별도 설치 동의이며 기본값은 꺼짐입니다.
+
+### Paseo Coordinator 등록 (선택)
+
+대화형 `init`에서 공통 스킬을 선택하고 로컬 Paseo CLI가 있으면 Coordinator 추가에 동의할 수 있습니다. 기본 선택은 건너뛰기입니다. 비대화형 설치에서는 다음 옵션으로 동의합니다. 이미 연결한 Vault에는 같은 절대 경로를 사용하세요.
+
+```sh
+nika-skills init --vault "/absolute/path/to/vault" --paseo-profile
+```
+
+- 공통 스킬 설치 후 로컬 Paseo에 [Coordinator 한 개](templates/coordinator-profile.json)를 추가하고 다시 읽어 확인합니다. `--no-skill`이나 빈 `--agents`와 함께 쓸 수 없습니다. `wiki init`도 동일합니다.
+- Paseo에서 해당 프로젝트의 새 세션을 열고 모델 선택기의 **Profiles → Coordinator**를 선택하세요. 기본값은 Codex GPT-6.3 Astra, Medium, Auto-review입니다. 시작 지시는 `project-coordinator` 스킬을 읽고 한국어로 응답하도록 합니다. 기존 대화로 돌아가려면 해당 세션을 다시 여세요. 모델 접근 권한과 로그인은 별도로 필요합니다.
+- 구현·검증 프로필은 만들지 않습니다. 기존 프로필의 ID 또는 이름이 Coordinator와 일치하면 대소문자와 양끝 공백을 무시하고 그대로 둡니다. `update`는 Paseo 설정을 변경하지 않습니다.
+- 로컬 CLI가 없으면 건너뜁니다. CLI가 사용하는 로컬 데몬 홈을 대상으로 하며 원격 호스트에는 등록하지 않습니다. 설정은 배열 단위로 저장하므로 실행 중 다른 곳에서 프로필을 편집하지 마세요. 값이 가려진 경우에는 자동 병합하지 않습니다.
+- 등록이나 재조회가 실패하면 이미 설치된 스킬과 Vault는 유지됩니다. `paseo daemon config get daemon.agentProfiles`로 저장 상태를 확인하고, 필요하면 Paseo **Settings → Host → Agent profiles**에서 직접 등록하세요. 프로필 저장 확인은 실제 모델 실행이나 로그인 확인을 포함하지 않습니다.
 
 발행 여부: `npm view @suyoung9137/nika-skills version`.
 발행 전에는 [로컬 패키징](docs/npm.md)으로 검증합니다.
@@ -92,7 +106,7 @@ skills/architecture-diagram/ # 설계 다이어그램 작성·검토 지침과 �
 skills/learning-capture/    # 저장 스킬·스크립트·선택적 세션 지침 예시
 skills/knowledge-lookup/    # 기존 파일 도구로 Vault를 읽는 스킬
 skills/build-learning-materials/ # 학습 설계 지침·독립형 교재 제작 도구
-templates/                 # 기본 학습 노트 템플릿
+templates/                 # 기본 학습 노트 및 선택형 Paseo 프로필
 cmd/nika-skills/           # Go CLI 진입점
 internal/                  # 설치·업데이트·Vault·Obsidian 지원
 npm/nika-skills/           # 얇은 Node 런처

@@ -55,6 +55,28 @@ try {
     }
   };
   await checkWorkflow();
+  // Opt in to real local CLI integration separately from offline package tests.
+  if (process.env.NIKA_TEST_PASEO === '1') {
+    const local = {cwd: project, encoding: 'utf8', env: {
+      PATH: env.PATH, HOME: home, XDG_CONFIG_HOME: env.XDG_CONFIG_HOME,
+      PASEO_HOME: join(temp, 'Paseo 한글 #'), LANG: env.LANG
+    }};
+    const key = 'daemon.agentProfiles';
+    const readProfiles = () => JSON.parse(execFileSync('paseo', ['daemon', 'config', 'get', key], local)).value;
+    const writeProfiles = value => execFileSync('paseo', ['daemon', 'config', 'set', key, JSON.stringify(value)], local);
+    const prior = {id: 'existing', name: 'My profile', provider: 'codex', notes: 'keep $() 한글'};
+    const coordinator = JSON.parse(await readFile(join(root, 'templates/coordinator-profile.json'), 'utf8'));
+    writeProfiles([prior]);
+    const register = () => execFileSync(launcher, [...args, '--paseo-profile'], local);
+    register();
+    assert.deepEqual(readProfiles(), [prior, coordinator]);
+    const edited = [prior, {...coordinator, systemPrompt: 'my local prompt'}];
+    writeProfiles(edited);
+    register();
+    execFileSync(launcher, ['update'], local);
+    assert.deepEqual(readProfiles(), edited);
+    console.log('Local Paseo Coordinator registration and edit preservation: OK');
+  }
   const diagram = join(home, '.agents/skills/architecture-diagram');
   const checkDiagram = async () => {
     for (const file of ['SKILL.md', 'references/examples.md']) {

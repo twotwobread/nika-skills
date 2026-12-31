@@ -1,6 +1,6 @@
 {
   "name": "@suyoung9137/nika-skills-linux-x64",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Linux x64 binary for nika-skills",
   "license": "MIT",
   "publishConfig": { "access": "public", "registry": "https://registry.npmjs.org/" },
