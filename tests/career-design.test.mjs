@@ -27,7 +27,7 @@ const document = {
   compared:'실제 크기에서 기간과 제목이 겹치지 않음', passed:true
 };
 const diagram = {...document,id:'a',layout:'control-loop',page:2};
-const plan = [{id:'a',page:2}];
+const plan = [{id:'a',page:2,question:'누가 상태를 조정하는가?'}];
 
 test('document review accepts a selected reference or a documented fallback',t=>{
   const ok={complete:true,figures:0};
@@ -63,4 +63,21 @@ test('invalid review input reports a stable error without disclosing the private
   assert.equal(output.status,2);
   assert.equal(output.stderr,'');
   assert.deepEqual(JSON.parse(output.stdout),{complete:false,issues:['INPUT']});
+});
+
+test('portfolio rejects questions used as evidence and empty questions',t=>{
+  const check = (row, question) => run(t,'portfolio',{document,figures:[row]},[{...plan[0],question}]);
+  assert.deepEqual(check(diagram,' '),{complete:false,issues:['PLAN']});
+  for (const key of ['observed','applied','adapted','compared']) {
+    assert.deepEqual(check({...diagram,[key]:'ＡＰＩ 응답 경로'},'api 응답\u200b 경로?'),
+      {complete:false,issues:['COPIED_QUESTION']});
+  }
+});
+
+test('shared design references still require figure-specific observations or applications',t=>{
+  const figures = [...plan,{id:'b',page:3,question:'어디서 요청을 검증하는가?'}];
+  const second = {...diagram,id:'b',page:3,observed:diagram.observed+'!',adapted:'진입점을 왼쪽에 배치'};
+  const check = row => run(t,'portfolio',{document,figures:[diagram,row]},figures);
+  assert.deepEqual(check(second),{complete:false,issues:['REPEATED_REVIEW']});
+  assert.deepEqual(check({...second,applied:'검증 실패 경로를 아래로 분리'}),{complete:true,figures:2});
 });

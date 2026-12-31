@@ -7,10 +7,13 @@ const layouts = new Set([
 ]);
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;
 
+const normalize = value => value.normalize('NFKC').toLowerCase().replace(/[\s\p{P}\p{Cf}]/gu,'');
+const evidence = ['observed','applied','adapted','compared'];
+
 function reviewed(row) {
   return ['drive', 'provided', 'bundle'].includes(row?.source) &&
     (row.source !== 'bundle' || nonempty(row.reason)) &&
-    ['reference','observed','applied','adapted','compared'].every(key => nonempty(row[key])) &&
+    ['reference',...evidence].every(key => nonempty(row[key])) &&
     row.passed === true;
 }
 
@@ -22,14 +25,26 @@ function check(kind, record, plan) {
     if (!Array.isArray(plan?.figures) || !plan.figures.length) return {complete:false,issues:['PLAN']};
     for (const figure of plan.figures) {
       if (!nonempty(figure?.id) || remaining.has(figure.id) ||
+          !nonempty(figure.question) || !normalize(figure.question) ||
           !Number.isInteger(figure.page) || figure.page < 1) return {complete:false,issues:['PLAN']};
-      remaining.set(figure.id,figure.page);
+      remaining.set(figure.id,figure);
     }
+    const pairs = new Set();
     if (!Array.isArray(record?.figures)) issues.add('FIGURE_LIST');
     else for (const row of record.figures) {
-      if (!remaining.has(row?.id) || remaining.get(row.id) !== row.page) issues.add('FIGURE_MISMATCH');
+      const figure = remaining.get(row?.id);
+      if (!figure || figure.page !== row.page) issues.add('FIGURE_MISMATCH');
       remaining.delete(row?.id);
-      if (!reviewed(row)) issues.add('FIGURE_REVIEW');
+      if (!reviewed(row) || evidence.some(key => !normalize(row[key]))) {
+        issues.add('FIGURE_REVIEW');
+      } else if (figure) {
+        if (evidence.some(key => normalize(row[key]) === normalize(figure.question))) {
+          issues.add('COPIED_QUESTION');
+        }
+        const pair = JSON.stringify([normalize(row.observed), normalize(row.applied)]);
+        if (pairs.has(pair)) issues.add('REPEATED_REVIEW');
+        pairs.add(pair);
+      }
       if (!layouts.has(row?.layout) || (row.layout === 'custom' && !nonempty(row.customReason))) issues.add('LAYOUT');
     }
     if (remaining.size) issues.add('MISSING_FIGURE');
