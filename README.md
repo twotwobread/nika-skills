@@ -3,7 +3,16 @@
 여러 프로젝트의 pi·Codex 세션에서 사용하는 개인 공통 스킬을 설치·업데이트하는 패키지.
 기존 Learning Wiki의 Go CLI, npm 플랫폼 패키지, CI/CD를 재사용합니다.
 
-현재 소스(다음 릴리스)는 **learning-capture**, **knowledge-lookup**, **build-learning-materials**, **architecture-diagram**, **analyze-job-description**, **write-resume**, **write-portfolio**, **career**를 포함합니다. npm `0.4.0`에는 learning-capture만 있습니다. 지식 조회·사전 허용된 자발적 수집은 스킬과 사용자 지침으로 연결하며, DB·서버·세션 훅·자동 ingest는 추가하지 않습니다. [가벼운 지식 활용·수집 흐름](docs/knowledge-workflow.md)과 [시각적 학습 자료 제작](docs/learning-materials.md)을 참고하세요.
+현재 소스(다음 릴리스)는 **learning-capture**, **knowledge-lookup**, **build-learning-materials**, **architecture-diagram**, **verify**, **project-coordinator**, **analyze-job-description**, **write-resume**, **write-portfolio**, **career**를 포함합니다. npm `0.4.0`에는 learning-capture만 있습니다. 지식 조회·사전 허용된 자발적 수집은 스킬과 사용자 지침으로 연결하며, DB·서버·세션 훅·자동 ingest는 추가하지 않습니다. [가벼운 지식 활용·수집 흐름](docs/knowledge-workflow.md)과 [시각적 학습 자료 제작](docs/learning-materials.md)을 참고하세요.
+
+## 실제 실행 검증과 프로젝트 총괄
+
+- `$verify 이번 업데이트를 임시 홈에 설치하고, 로컬에서 수정한 파일이 두 번째 업데이트 후에도 남는지 확인해 줘.`
+- `$project-coordinator 오답 복습을 구현하고 Paseo의 독립 세션에서 기존 점수 보존과 새로고침 후 진도를 검증해 줘. 배포는 제외해.`
+
+일반 세션에서 호출합니다. [총괄 스킬](skills/project-coordinator/SKILL.md)이 완료 조건과 검증 대상을 정하고 [검증 스킬](skills/verify/SKILL.md)이 실행 증거를 대조합니다. Paseo는 선택 사항입니다. 설치만으로 프로필, 예약 작업, 하위 세션이 생성되지 않습니다. 검증 결과 검사기는 Node.js 22 이상에서 실행합니다.
+
+[이 저장소에서 실행하기](docs/VERIFY.md) · [계획과 결과의 JSON 형식](skills/verify/references/report.md)
 
 ## 아키텍처 다이어그램
 
@@ -70,6 +79,8 @@ npx @suyoung9137/nika-skills@latest update
 ## 구조
 
 ```text
+skills/verify/              # 사용자 흐름 검증 및 결과 검사기
+skills/project-coordinator/ # 업무 위임·검증·재작업 조율
 skills/career/              # 옵트인 경력 근거 검토·이력서·포폴 작성 지침
 skills/architecture-diagram/ # 설계 다이어그램 작성·검토 지침과 예시
 skills/learning-capture/    # 저장 스킬·스크립트·선택적 세션 지침 예시

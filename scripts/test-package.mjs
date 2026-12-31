@@ -41,6 +41,14 @@ try {
   for (const file of ['SKILL.md', 'binding.json', 'scripts/capture.mjs', '.nika-skills.json', 'references/session-guidance.md']) {
     assert.ok((await stat(join(skill, file))).isFile());
   }
+  const shared = join(home, '.agents/skills');
+  const checkWorkflow = async () => {
+    for (const file of ['verify/SKILL.md', 'verify/references/report.md', 'verify/references/execution.md',
+      'verify/scripts/check.mjs', 'project-coordinator/SKILL.md', 'project-coordinator/references/paseo.md']) {
+      assert.deepEqual(await readFile(join(shared, file)), await readFile(join(root, 'skills', file)));
+    }
+  };
+  await checkWorkflow();
   const diagram = join(home, '.agents/skills/architecture-diagram');
   const checkDiagram = async () => {
     for (const file of ['SKILL.md', 'references/examples.md']) {
@@ -101,6 +109,7 @@ try {
   manifest.files['SKILL.md'] = createHash('sha256').update(priorSkill).digest('hex');
   await writeFile(join(skill, 'SKILL.md'), priorSkill);
   await writeFile(manifestPath, JSON.stringify(manifest));
+  for (const name of ['verify', 'project-coordinator']) await rm(join(shared, name), {recursive: true});
   await rm(diagram, { recursive: true });
   await rm(lookup, { recursive: true });
   await rm(materials, { recursive: true });
@@ -110,10 +119,28 @@ try {
   await rm(career, { recursive: true });
   const updated = run(['update']);
   assert.equal(updated.status, 0, updated.stderr);
+  await checkWorkflow();
+  const plan = join(temp, 'plan.json');
+  const results = join(temp, 'results.json');
+  await writeFile(plan, JSON.stringify({target: version, required: ['capture']}));
+  await writeFile(join(temp, 'capture.md'), await readFile(notePath));
+  await writeFile(results, JSON.stringify([{
+    target: version, id: 'capture', status: 'PASS', observed: note, evidence: 'capture.md'
+  }]));
+  const summary = execFileSync(process.execPath, [join(shared, 'verify/scripts/check.mjs'), plan, results], {cwd: project, env});
+  assert.deepEqual(JSON.parse(summary), { ready: true, pending: [] });
   const statuses = JSON.parse(run(['status']).stdout);
   await checkDiagram();
-  assert.deepEqual(statuses.map(s => s.name).sort(), ['analyze-job-description', 'architecture-diagram', 'build-learning-materials', 'career', 'knowledge-lookup', 'learning-capture', 'write-portfolio', 'write-resume']);
+  assert.deepEqual(statuses.map(s => s.name).sort(), ['analyze-job-description', 'architecture-diagram', 'build-learning-materials', 'career', 'knowledge-lookup', 'learning-capture', 'project-coordinator', 'verify', 'write-portfolio', 'write-resume']);
   await checkCareer();
+  for (const file of ['verify/scripts/check.mjs', 'project-coordinator/SKILL.md']) {
+    const path = join(shared, file);
+    const original = await readFile(path);
+    await writeFile(path, 'local workflow edit');
+    assert.equal(run(['update']).status, 1);
+    assert.equal(await readFile(path, 'utf8'), 'local workflow edit');
+    await writeFile(path, original);
+  }
   const originalCareer = await readFile(join(career, 'SKILL.md'), 'utf8');
   await writeFile(join(career, 'SKILL.md'), 'local career customization');
   assert.equal(JSON.parse(run(['status']).stdout).find(s => s.name === 'career').state, 'modified');

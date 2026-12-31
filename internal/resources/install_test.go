@@ -29,7 +29,7 @@ func TestInstallRepeatableAndShared(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := []string{"analyze-job-description", "architecture-diagram", "build-learning-materials", "career", "knowledge-lookup", "learning-capture", "write-portfolio", "write-resume"}
+	want := []string{"analyze-job-description", "architecture-diagram", "build-learning-materials", "career", "knowledge-lookup", "learning-capture", "project-coordinator", "verify", "write-portfolio", "write-resume"}
 	if len(entries) != len(want) {
 		t.Fatalf("shared skills: got %d want %d", len(entries), len(want))
 	}

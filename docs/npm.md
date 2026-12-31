@@ -21,7 +21,7 @@ npx @suyoung9137/nika-skills@0.4.0 init
 
 `wiki init`은 `init`과 같은 Vault 연결 진입점입니다. `status`는 설치 상태를 JSON으로 출력하고 `update`는 실행 중인 패키지의 스킬로 갱신합니다. 최신 배포본을 적용하려면 `npx @suyoung9137/nika-skills@latest update`를 사용합니다. 로컬 수정·기기별 설정·사용자 템플릿은 보존합니다. [마이그레이션](https://github.com/twotwobread/nika-skills/blob/main/docs/migration.md) 참고.
 
-`init --vault`는 공통 스킬을 기본 설치하고 `--no-skill`로 생략합니다. 대화형 마법사에서는 pi·Codex를 기본 선택하며 모두 해제하면 스킬 설치를 생략합니다. Codex는 `~/.agents/skills/learning-capture`에서 스킬을 탐색하며 발견되지 않으면 재시작 후 확인합니다.
+`init --vault`는 공통 스킬을 기본 설치하고 `--no-skill`로 생략합니다. 대화형 마법사에서는 pi·Codex를 기본 선택하며 모두 해제하면 스킬 설치를 생략합니다. Codex는 `~/.agents/skills/`에서 스킬을 탐색하며 발견되지 않으면 재시작 후 확인합니다. `$verify`로 실제 결과물을 검증하고 `$project-coordinator`로 구현과 검증을 조율할 수 있습니다. Paseo 설정과 인증은 변경하지 않습니다.
 
 레지스트리 발행 전에 아래 로컬 패키징 절차로 같은 버전을 검증합니다.
 
