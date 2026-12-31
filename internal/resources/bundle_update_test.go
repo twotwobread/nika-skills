@@ -37,13 +37,14 @@ func TestUpdateAddsNewBundledSkillWithoutChangingUserFiles(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	// Simulate an older bundle containing only learning-capture.
+	// Simulate a bundle predating the skills checked below.
 	var old []File
+	explainer := filepath.Join(home, ".agents/skills/technical-explainer") + string(filepath.Separator)
 	diagram := filepath.Join(home, ".agents/skills/architecture-diagram") + string(filepath.Separator)
 	lookup := filepath.Join(home, ".agents/skills/knowledge-lookup") + string(filepath.Separator)
 	materials := filepath.Join(home, ".agents/skills/build-learning-materials") + string(filepath.Separator)
 	for _, f := range files {
-		if !strings.HasPrefix(f.Path, diagram) && !strings.HasPrefix(f.Path, lookup) && !strings.HasPrefix(f.Path, materials) {
+		if !strings.HasPrefix(f.Path, explainer) && !strings.HasPrefix(f.Path, diagram) && !strings.HasPrefix(f.Path, lookup) && !strings.HasPrefix(f.Path, materials) {
 			old = append(old, f)
 		}
 	}
@@ -77,6 +78,9 @@ func TestUpdateAddsNewBundledSkillWithoutChangingUserFiles(t *testing.T) {
 	if statusNamed(t, statuses, "build-learning-materials") != "not-installed" {
 		t.Fatal("authoring skill unexpectedly installed")
 	}
+	if statusNamed(t, statuses, "technical-explainer") != "not-installed" {
+		t.Fatal("explainer unexpectedly installed")
+	}
 	if statusNamed(t, statuses, "architecture-diagram") != "not-installed" {
 		t.Fatal("diagram skill unexpectedly installed")
 	}
@@ -84,6 +88,9 @@ func TestUpdateAddsNewBundledSkillWithoutChangingUserFiles(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, name := range []string{"SKILL.md", "references/examples.md"} {
+		if _, err := os.Stat(filepath.Join(explainer, name)); err != nil {
+			t.Fatal(err)
+		}
 		if _, err := os.Stat(filepath.Join(diagram, name)); err != nil {
 			t.Fatal(err)
 		}
