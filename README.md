@@ -3,7 +3,7 @@
 여러 프로젝트의 pi·Codex 세션에서 사용하는 개인 공통 스킬을 설치·업데이트하는 패키지.
 기존 Learning Wiki의 Go CLI, npm 플랫폼 패키지, CI/CD를 재사용합니다.
 
-Nika Skills `0.7.2`는 **learning-capture**, **knowledge-lookup**, **build-learning-materials**, **architecture-diagram**, **verify**, **project-coordinator**, **technical-explainer**, **analyze-job-description**, **write-resume**, **write-portfolio**, **career**를 포함합니다. npm `0.4.0`에는 learning-capture만 있습니다. 지식 조회·사전 허용된 자발적 수집은 스킬과 사용자 지침으로 연결하며, DB·서버·세션 훅·자동 ingest는 추가하지 않습니다. [가벼운 지식 활용·수집 흐름](docs/knowledge-workflow.md)과 [시각적 학습 자료 제작](docs/learning-materials.md)을 참고하세요.
+Nika Skills `0.8.0`는 **learning-capture**, **knowledge-lookup**, **build-learning-materials**, **architecture-diagram**, **verify**, **project-coordinator**, **technical-explainer**, **apply-job**, **analyze-job-description**, **write-resume**, **write-portfolio**, **career**를 포함합니다. npm `0.4.0`에는 learning-capture만 있습니다. 지식 조회·사전 허용된 자발적 수집은 스킬과 사용자 지침으로 연결하며, DB·서버·세션 훅·자동 ingest는 추가하지 않습니다. [가벼운 지식 활용·수집 흐름](docs/knowledge-workflow.md)과 [시각적 학습 자료 제작](docs/learning-materials.md)을 참고하세요.
 
 ## 실제 실행 검증과 프로젝트 총괄
 
@@ -22,8 +22,6 @@ Nika Skills `0.7.2`는 **learning-capture**, **knowledge-lookup**, **build-learn
 
 [이 저장소에서 실행하기](docs/VERIFY.md) · [계획과 결과의 JSON 형식](skills/verify/references/report.md)
 
-현재 소스에는 다음 릴리스에 포함할 **apply-job**과 지원 서류 검수 도구가 추가되었습니다.
-
 ## 아키텍처 다이어그램
 
 `architecture-diagram`은 설계의 독자와 질문을 먼저 정하고, 구조·호출 순서·상태 변화 등 질문에 맞는 그림을 그린 뒤 실제 시나리오로 검토합니다. 기본 출력은 편집 가능한 Mermaid입니다. 강의나 Vault에 접속하지 않고 사용할 수 있습니다.
@@ -33,7 +31,7 @@ Nika Skills `0.7.2`는 **learning-capture**, **knowledge-lookup**, **build-learn
 
 [작성 절차](skills/architecture-diagram/SKILL.md) · [같은 시스템을 네 가지 질문으로 그린 예시](skills/architecture-diagram/references/examples.md)
 
-## 기술 설명 (다음 릴리스)
+## 기술 설명
 
 `technical-explainer`는 이미 아는 기술과 비교하거나 작은 사례를 따라가며 조건이 바뀌면 결과가 어떻게 달라지는지 설명합니다. Vault 없이 사용할 수 있습니다.
 
@@ -68,9 +66,9 @@ Node.js 22 이상. Linux/WSL x64와 macOS arm64 지원. 최종 사용자에게 G
 npm에서 다음과 같이 실행합니다.
 
 ```bash
-npx @suyoung9137/nika-skills@0.7.2 init
+npx @suyoung9137/nika-skills@0.8.0 init
 # 비대화형
-npx @suyoung9137/nika-skills@0.7.2 wiki init --vault "$HOME/Documents/LearningWiki" --create
+npx @suyoung9137/nika-skills@0.8.0 wiki init --vault "$HOME/Documents/LearningWiki" --create
 ```
 
 수집·조회 스킬을 위한 init의 기존 Vault 연결 마법사를 유지합니다. 학습 자료 제작과 다이어그램 작성에는 Vault나 binding이 필요하지 않지만, 이번 변경에서 별도의 Vault 없는 번들 설치 명령을 추가하지는 않습니다.
