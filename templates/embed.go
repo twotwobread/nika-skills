@@ -3,5 +3,5 @@ package templates
 
 import "embed"
 
-//go:embed *.md
+//go:embed *.md coordinator-profile.json
 var Files embed.FS

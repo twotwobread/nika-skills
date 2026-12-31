@@ -18,7 +18,10 @@ try {
   const home = join(temp, 'home');
   await mkdir(project); await mkdir(home);
   await writeFile(join(project, 'package.json'), JSON.stringify({ private: true }));
-  const env = { ...process.env, HOME: home, XDG_CONFIG_HOME: join(home, 'config'), npm_config_cache: join(temp, 'npm-cache') };
+  const env = {
+    ...process.env, HOME: home, XDG_CONFIG_HOME: join(home, 'config'), npm_config_cache: join(temp, 'npm-cache'),
+    npm_config_offline: 'true', npm_config_update_notifier: 'false', npm_config_audit: 'false'
+  };
   const packed = artifacts.filter(a => a.name === '@suyoung9137/nika-skills' || a.name === target.package).map(a => join(root, 'dist', a.file));
   execFileSync('npm', ['install', '--offline', '--ignore-scripts', '--no-audit', '--no-fund', ...packed], { cwd: project, env, stdio: 'inherit' });
   const version = artifacts.find(a => a.name === '@suyoung9137/nika-skills').version;
@@ -40,6 +43,39 @@ try {
   const skill = join(home, '.agents/skills/learning-capture');
   for (const file of ['SKILL.md', 'binding.json', 'scripts/capture.mjs', '.nika-skills.json', 'references/session-guidance.md']) {
     assert.ok((await stat(join(skill, file))).isFile());
+  }
+  const shared = join(home, '.agents/skills');
+  const checkWorkflow = async () => {
+    for (const file of ['verify/SKILL.md', 'verify/assets/VERIFY.md', 'verify/references/report.md', 'verify/references/execution.md',
+      'verify/scripts/check.mjs', 'project-coordinator/SKILL.md', 'project-coordinator/references/paseo.md',
+      'project-coordinator/references/reporting.md', 'project-coordinator/references/visualization.md',
+      'project-coordinator/assets/progress-report.md', 'project-coordinator/assets/decision-report.md',
+      'project-coordinator/assets/completion-report.md']) {
+      assert.deepEqual(await readFile(join(shared, file)), await readFile(join(root, 'skills', file)));
+    }
+  };
+  await checkWorkflow();
+  // Opt in to real local CLI integration separately from offline package tests.
+  if (process.env.NIKA_TEST_PASEO === '1') {
+    const local = {cwd: project, encoding: 'utf8', env: {
+      PATH: env.PATH, HOME: home, XDG_CONFIG_HOME: env.XDG_CONFIG_HOME,
+      PASEO_HOME: join(temp, 'Paseo 한글 #'), LANG: env.LANG
+    }};
+    const key = 'daemon.agentProfiles';
+    const readProfiles = () => JSON.parse(execFileSync('paseo', ['daemon', 'config', 'get', key], local)).value;
+    const writeProfiles = value => execFileSync('paseo', ['daemon', 'config', 'set', key, JSON.stringify(value)], local);
+    const prior = {id: 'existing', name: 'My profile', provider: 'codex', notes: 'keep $() 한글'};
+    const coordinator = JSON.parse(await readFile(join(root, 'templates/coordinator-profile.json'), 'utf8'));
+    writeProfiles([prior]);
+    const register = () => execFileSync(launcher, [...args, '--paseo-profile'], local);
+    register();
+    assert.deepEqual(readProfiles(), [prior, coordinator]);
+    const edited = [prior, {...coordinator, systemPrompt: 'my local prompt'}];
+    writeProfiles(edited);
+    register();
+    execFileSync(launcher, ['update'], local);
+    assert.deepEqual(readProfiles(), edited);
+    console.log('Local Paseo Coordinator registration and edit preservation: OK');
   }
   const diagram = join(home, '.agents/skills/architecture-diagram');
   const checkDiagram = async () => {
@@ -101,6 +137,7 @@ try {
   manifest.files['SKILL.md'] = createHash('sha256').update(priorSkill).digest('hex');
   await writeFile(join(skill, 'SKILL.md'), priorSkill);
   await writeFile(manifestPath, JSON.stringify(manifest));
+  for (const name of ['verify', 'project-coordinator']) await rm(join(shared, name), {recursive: true});
   await rm(diagram, { recursive: true });
   await rm(lookup, { recursive: true });
   await rm(materials, { recursive: true });
@@ -110,10 +147,29 @@ try {
   await rm(career, { recursive: true });
   const updated = run(['update']);
   assert.equal(updated.status, 0, updated.stderr);
+  await checkWorkflow();
+  const plan = join(temp, 'plan.json');
+  const results = join(temp, 'results.json');
+  await writeFile(plan, JSON.stringify({target: version, required: ['capture']}));
+  await writeFile(join(temp, 'capture.md'), await readFile(notePath));
+  await writeFile(results, JSON.stringify([{
+    target: version, id: 'capture', status: 'PASS', observed: note, evidence: 'capture.md'
+  }]));
+  const summary = execFileSync(process.execPath, [join(shared, 'verify/scripts/check.mjs'), plan, results], {cwd: project, env});
+  assert.deepEqual(JSON.parse(summary), { ready: true, pending: [] });
   const statuses = JSON.parse(run(['status']).stdout);
   await checkDiagram();
-  assert.deepEqual(statuses.map(s => s.name).sort(), ['analyze-job-description', 'architecture-diagram', 'build-learning-materials', 'career', 'knowledge-lookup', 'learning-capture', 'write-portfolio', 'write-resume']);
+  assert.deepEqual(statuses.map(s => s.name).sort(), ['analyze-job-description', 'architecture-diagram', 'build-learning-materials', 'career', 'knowledge-lookup', 'learning-capture', 'project-coordinator', 'verify', 'write-portfolio', 'write-resume']);
   await checkCareer();
+  for (const file of ['verify/scripts/check.mjs', 'verify/assets/VERIFY.md', 'project-coordinator/SKILL.md',
+    'project-coordinator/assets/completion-report.md']) {
+    const path = join(shared, file);
+    const original = await readFile(path);
+    await writeFile(path, 'local workflow edit');
+    assert.equal(run(['update']).status, 1);
+    assert.equal(await readFile(path, 'utf8'), 'local workflow edit');
+    await writeFile(path, original);
+  }
   const originalCareer = await readFile(join(career, 'SKILL.md'), 'utf8');
   await writeFile(join(career, 'SKILL.md'), 'local career customization');
   assert.equal(JSON.parse(run(['status']).stdout).find(s => s.name === 'career').state, 'modified');

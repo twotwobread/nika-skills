@@ -13,15 +13,15 @@
 
 Node.js 22 이상 필요. Go·mise·저장소 clone은 최종 사용자에게 불필요.
 
-`0.4.0` 발행 후 WSL Linux x64와 macOS arm64에서 같은 메인 명령을 사용합니다:
+WSL Linux x64와 macOS arm64에서 같은 메인 명령을 사용합니다.
 
 ```bash
-npx @suyoung9137/nika-skills@0.4.0 init
+npx @suyoung9137/nika-skills@0.7.1 init
 ```
 
 `wiki init`은 `init`과 같은 Vault 연결 진입점입니다. `status`는 설치 상태를 JSON으로 출력하고 `update`는 실행 중인 패키지의 스킬로 갱신합니다. 최신 배포본을 적용하려면 `npx @suyoung9137/nika-skills@latest update`를 사용합니다. 로컬 수정·기기별 설정·사용자 템플릿은 보존합니다. [마이그레이션](https://github.com/twotwobread/nika-skills/blob/main/docs/migration.md) 참고.
 
-`init --vault`는 공통 스킬을 기본 설치하고 `--no-skill`로 생략합니다. 대화형 마법사에서는 pi·Codex를 기본 선택하며 모두 해제하면 스킬 설치를 생략합니다. Codex는 `~/.agents/skills/learning-capture`에서 스킬을 탐색하며 발견되지 않으면 재시작 후 확인합니다.
+`init --vault`는 공통 스킬을 기본 설치하고 `--no-skill`로 생략합니다. 대화형 마법사에서는 pi·Codex를 기본 선택하며 모두 해제하면 스킬 설치를 생략합니다. Codex는 `~/.agents/skills/`에서 스킬을 탐색하며 발견되지 않으면 재시작 후 확인합니다. `$verify`로 실제 결과물을 검증하고 `$project-coordinator`로 구현과 검증을 조율할 수 있습니다. Paseo 프로필 등록은 기본적으로 꺼져 있습니다. 로컬 Paseo CLI가 있으면 마법사에서 동의하거나 공통 스킬 설치 시 `init --vault <절대경로> --paseo-profile`로 Coordinator 한 개를 등록합니다. `wiki init`도 지원합니다. 기존 이름 또는 ID가 일치하면 보존하며 `update`는 프로필을 변경하지 않습니다. 새 Paseo 세션의 Profiles에서 Coordinator를 선택하세요. 인증은 따로 설정합니다.
 
 레지스트리 발행 전에 아래 로컬 패키징 절차로 같은 버전을 검증합니다.
 
@@ -65,8 +65,8 @@ mise exec -- npm run test:package
 ```bash
 target="$(node -p 'process.platform + "-" + process.arch')"
 npm install --offline --ignore-scripts --no-audit --no-fund \
-  "/absolute/path/to/dist/suyoung9137-nika-skills-${target}-0.4.0.tgz" \
-  /absolute/path/to/dist/suyoung9137-nika-skills-0.4.0.tgz
+  "/absolute/path/to/dist/suyoung9137-nika-skills-${target}-0.7.1.tgz" \
+  /absolute/path/to/dist/suyoung9137-nika-skills-0.7.1.tgz
 npx --offline --no-install nika-skills --version
 npx --offline --no-install nika-skills init
 ```

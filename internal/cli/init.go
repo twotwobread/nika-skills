@@ -1,13 +1,16 @@
 package cli
 
 import (
+	"errors"
 	"fmt"
 	"os"
+	"os/exec"
 
 	"github.com/spf13/cobra"
 	"github.com/twotwobread/nika-skills/internal/config"
 	"github.com/twotwobread/nika-skills/internal/hostpath"
 	"github.com/twotwobread/nika-skills/internal/obsidian"
+	"github.com/twotwobread/nika-skills/internal/paseo"
 	"github.com/twotwobread/nika-skills/internal/resources"
 	"github.com/twotwobread/nika-skills/internal/vault"
 )
@@ -17,13 +20,13 @@ func newInitCommandWithFetcher(fetch obsidian.Fetcher) *cobra.Command {
 }
 
 func newInitCommandWithResolver(fetch obsidian.Fetcher, resolver hostpath.Resolver) *cobra.Command {
-	var plugin bool
+	var plugin, profile bool
 	var noSkill bool
 	var path string
 	var create bool
 	var agents []string
 	cmd := &cobra.Command{
-		Use:   "init [--vault <absolute-path>] [--create] [--agents pi,codex | --no-skill] [--plugin]",
+		Use:   "init [--vault <absolute-path>] [--create] [--agents pi,codex | --no-skill] [--plugin] [--paseo-profile]",
 		Short: "Connect a local vault and install learning resources",
 		Args: func(cmd *cobra.Command, args []string) error {
 			if len(args) > 0 {
@@ -32,11 +35,14 @@ func newInitCommandWithResolver(fetch obsidian.Fetcher, resolver hostpath.Resolv
 			if noSkill && cmd.Flags().Changed("agents") {
 				return fmt.Errorf("%w: --no-skill cannot be combined with --agents", ErrInvalidArguments)
 			}
+			if profile && (noSkill || len(agents) == 0) {
+				return fmt.Errorf("%w: --paseo-profile requires the shared skills", ErrInvalidArguments)
+			}
 			if err := resources.ValidateAgents(agents); err != nil {
 				return fmt.Errorf("%w: %w", ErrInvalidArguments, err)
 			}
-			if path == "" && (cmd.Flags().Changed("vault") || cmd.Flags().Changed("create") || cmd.Flags().Changed("agents") || cmd.Flags().Changed("plugin") || cmd.Flags().Changed("no-skill")) {
-				return fmt.Errorf("%w: --vault requires a non-empty value; --create/--agents/--no-skill/--plugin require --vault", ErrInvalidArguments)
+			if path == "" && (cmd.Flags().Changed("vault") || cmd.Flags().Changed("paseo-profile") || cmd.Flags().Changed("create") || cmd.Flags().Changed("agents") || cmd.Flags().Changed("plugin") || cmd.Flags().Changed("no-skill")) {
+				return fmt.Errorf("%w: --vault requires a non-empty value; --create/--agents/--no-skill/--plugin/--paseo-profile require --vault", ErrInvalidArguments)
 			}
 			if path == "" && (!isTerminal(cmd.InOrStdin()) || !isTerminal(cmd.OutOrStdout())) {
 				return fmt.Errorf("%w: interactive setup requires a terminal; provide --vault <absolute-path> [--create] [--agents pi,codex]", ErrInvalidArguments)
@@ -54,7 +60,7 @@ func newInitCommandWithResolver(fetch obsidian.Fetcher, resolver hostpath.Resolv
 				if err != nil {
 					return err
 				}
-				resolved, create, agents, plugin = plan.Path, plan.Create, plan.Agents, plan.Plugin
+				resolved, create, agents, plugin, profile = plan.Path, plan.Create, plan.Agents, plan.Plugin, plan.Profile
 			} else {
 				resolved, err = resolver.Resolve(cmd.Context(), path)
 				if err != nil {
@@ -102,7 +108,7 @@ func newInitCommandWithResolver(fetch obsidian.Fetcher, resolver hostpath.Resolv
 				return err
 			}
 			if len(agents) > 0 {
-				if _, err = fmt.Fprintln(cmd.OutOrStdout(), "Shared learning-capture, knowledge-lookup, build-learning-materials, architecture-diagram, analyze-job-description, write-resume, write-portfolio and career skills installed in ~/.agents/skills/. Career is opt-in with a user-designated root; no career collection or application submission is enabled. Requires Node.js; lesson authoring builds additionally use Python 3.10+. pi: /reload. Codex: request the skill; restart if not discovered. Sandbox access to the vault may need approval. Optional session guidance: ~/.agents/skills/learning-capture/references/session-guidance.md (not enabled automatically; review before adding to your instructions)."); err != nil {
+				if _, err = fmt.Fprintln(cmd.OutOrStdout(), "Shared learning-capture, knowledge-lookup, build-learning-materials, architecture-diagram, verify, project-coordinator, analyze-job-description, write-resume, write-portfolio and career skills installed in ~/.agents/skills/. Career is opt-in with a user-designated root; no career collection or application submission is enabled. Requires Node.js; lesson authoring builds additionally use Python 3.10+. pi: /reload. Codex: request the skill; restart if not discovered. Sandbox access to the vault may need approval. Optional session guidance: ~/.agents/skills/learning-capture/references/session-guidance.md (not enabled automatically; review before adding to your instructions)."); err != nil {
 					return err
 				}
 			}
@@ -116,6 +122,22 @@ func newInitCommandWithResolver(fetch obsidian.Fetcher, resolver hostpath.Resolv
 					return err
 				}
 			}
+			if profile {
+				created, profileErr := paseo.Register(cmd.Context())
+				switch {
+				case errors.Is(profileErr, exec.ErrNotFound):
+					_, err = fmt.Fprintln(cmd.ErrOrStderr(), "Paseo CLI not found. Skipped Coordinator profile.")
+				case profileErr != nil:
+					return fmt.Errorf("skills installed but Coordinator profile not confirmed; check local Paseo settings before retrying: %w", profileErr)
+				case created:
+					_, err = fmt.Fprintln(cmd.OutOrStdout(), "Coordinator profile saved and verified in local Paseo settings. Select it when starting a new session.")
+				default:
+					_, err = fmt.Fprintln(cmd.OutOrStdout(), "Existing Coordinator profile preserved.")
+				}
+				if err != nil {
+					return err
+				}
+			}
 			_, err = fmt.Fprintln(cmd.OutOrStdout(), "Open this vault in Obsidian. If installing plugin files, close/reopen Obsidian, review community-plugin trust, enable Karpathy LLM Wiki, then configure your provider there. No credentials or activation settings were changed.")
 			return err
 		},
@@ -124,6 +146,7 @@ func newInitCommandWithResolver(fetch obsidian.Fetcher, resolver hostpath.Resolv
 	cmd.Flags().BoolVar(&create, "create", false, "Allow creation of a missing vault directory")
 	cmd.Flags().StringSliceVar(&agents, "agents", []string{"pi", "codex"}, "Install shared skills for pi,codex (visible to both; installed by default)")
 	cmd.Flags().BoolVar(&noSkill, "no-skill", false, "Skip the default shared skill bundle installation")
+	cmd.Flags().BoolVar(&profile, "paseo-profile", false, "Consent to add a local Paseo Coordinator profile if absent (requires shared skills)")
 	cmd.Flags().BoolVar(&plugin, "plugin", false, "Consent to download Karpathy LLM Wiki 1.28.0 from GitHub (Apache-2.0); requires Obsidian >= 1.11.4; preserve existing installs")
 	return cmd
 }
