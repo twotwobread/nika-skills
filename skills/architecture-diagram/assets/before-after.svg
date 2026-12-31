@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="310" viewBox="0 0 720 310" font-family="DejaVu Sans">
+  <title>Receipt delivery</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#426171" />
+    </marker>
+  </defs>
+  <g id="title">
+    <text x="22" y="35.5" fill="#234c70" font-weight="bold" font-size="25" text-anchor="start">Receipt delivery</text>
+  </g>
+  <g id="old">
+    <rect x="18" y="55" width="684" height="111" rx="6" fill="#fbf1df" stroke="#e5cda0" />
+    <text x="30" y="79" fill="#775220" font-weight="bold" font-size="14" text-anchor="start">Before   /   Sender blocks checkout</text>
+    <g id="oldc">
+      <rect x="38" y="97" width="142" height="48" rx="6" fill="#ffffff" stroke="#775220" />
+      <text x="109.0" y="126.78" fill="#775220" font-weight="bold" font-size="17" text-anchor="middle">Checkout</text>
+    </g>
+    <g id="olds">
+      <rect x="520" y="97" width="161" height="48" rx="6" fill="#ffffff" stroke="#775220" />
+      <text x="600.5" y="126.78" fill="#775220" font-weight="bold" font-size="17" text-anchor="middle">Receipt sender</text>
+    </g>
+  </g>
+  <g id="oldc-olds" data-source="oldc" data-target="olds">
+    <path d="M180 121 L520 121" fill="none" stroke="#426171" stroke-width="2" marker-end="url(#arrow)" />
+    <text x="350" y="111" fill="#334e60" text-anchor="middle" font-size="14">send inline</text>
+  </g>
+  <g id="new">
+    <rect x="18" y="181" width="684" height="111" rx="6" fill="#e6f4ef" stroke="#afd8c8" />
+    <text x="30" y="205" fill="#205947" font-weight="bold" font-size="14" text-anchor="start">After   /   Queue decouples delivery</text>
+    <g id="newc">
+      <rect x="38" y="223" width="142" height="48" rx="6" fill="#ffffff" stroke="#205947" />
+      <text x="109.0" y="252.78" fill="#205947" font-weight="bold" font-size="17" text-anchor="middle">Checkout</text>
+    </g>
+    <g id="news">
+      <rect x="520" y="223" width="161" height="48" rx="6" fill="#ffffff" stroke="#205947" />
+      <text x="600.5" y="252.78" fill="#205947" font-weight="bold" font-size="17" text-anchor="middle">Receipt sender</text>
+    </g>
+    <g id="queue">
+      <rect x="273" y="223" width="170" height="48" rx="6" fill="#ffffff" stroke="#205947" />
+      <text x="358.0" y="252.78" fill="#205947" font-weight="bold" font-size="17" text-anchor="middle">Receipt queue</text>
+    </g>
+  </g>
+  <g id="newc-queue" data-source="newc" data-target="queue">
+    <path d="M180 247 L273 247" fill="none" stroke="#426171" stroke-width="2" marker-end="url(#arrow)" />
+    <text x="226" y="237" fill="#334e60" text-anchor="middle" font-size="14">enqueue</text>
+  </g>
+  <g id="queue-news" data-source="queue" data-target="news">
+    <path d="M443 247 L520 247" fill="none" stroke="#426171" stroke-width="2" marker-end="url(#arrow)" />
+    <text x="482" y="237" fill="#334e60" text-anchor="middle" font-size="14">deliver</text>
+  </g>
+</svg>

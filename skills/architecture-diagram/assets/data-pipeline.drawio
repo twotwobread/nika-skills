@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile>
+  <diagram name="Hourly energy usage" id="data-pipeline">
+    <mxGraphModel pageWidth="720" pageHeight="231" page="1" grid="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" vertex="1" value="Hourly energy usage" style="rounded=1;arcSize=12;fillColor=none;strokeColor=none;fontColor=#234c70;fontFamily=DejaVu Sans;fontStyle=1;fontSize=25;align=left;">
+          <mxGeometry x="20" y="8" width="680" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="batch" parent="1" vertex="1" value="Hourly aggregation" style="rounded=1;arcSize=12;fillColor=#eaf3fa;strokeColor=#b7d3e7;fontColor=#234c70;fontFamily=DejaVu Sans;fontStyle=1;fontSize=14;align=left;verticalAlign=top;spacingTop=9;spacingLeft=12;container=1;">
+          <mxGeometry x="168" y="57" width="373" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="meter" parent="1" vertex="1" value="Meter feed" style="rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#234c70;fontColor=#234c70;fontFamily=DejaVu Sans;fontStyle=1;fontSize=15;align=center;">
+          <mxGeometry x="9" y="122" width="120" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="window" parent="batch" vertex="1" value="Window builder" style="rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#234c70;fontColor=#234c70;fontFamily=DejaVu Sans;fontStyle=1;fontSize=15;align=center;">
+          <mxGeometry x="15" y="65" width="156" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="totals" parent="batch" vertex="1" value="Hourly totals" style="rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#234c70;fontColor=#234c70;fontFamily=DejaVu Sans;fontStyle=1;fontSize=15;align=center;">
+          <mxGeometry x="236" y="65" width="124" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="report" parent="1" vertex="1" value="Usage report" style="rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#205947;fontColor=#205947;fontFamily=DejaVu Sans;fontStyle=1;fontSize=15;align=center;">
+          <mxGeometry x="574" y="122" width="139" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="meter-window" parent="1" edge="1" source="meter" target="window" value="kWh" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#426171;fontFamily=DejaVu Sans;fontColor=#334e60;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-2.0" y="-14.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="window-totals" parent="1" edge="1" source="window" target="totals" value="sum" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#426171;fontFamily=DejaVu Sans;fontColor=#334e60;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-0.5" y="-14.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="totals-report" parent="1" edge="1" source="totals" target="report" value="read" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#426171;fontFamily=DejaVu Sans;fontColor=#334e60;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0.0" y="-14.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

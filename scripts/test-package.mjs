@@ -44,6 +44,19 @@ try {
   for (const file of ['SKILL.md', 'binding.json', 'scripts/capture.mjs', '.nika-skills.json', 'references/session-guidance.md']) {
     assert.ok((await stat(join(skill, file))).isFile());
   }
+  for (const path of [
+    'career/references/design-sources.md', 'career/scripts/check-design.mjs',
+    'write-resume/assets/resume-profile.png', 'write-resume/assets/resume-project.png',
+    'write-portfolio/assets/portfolio-overview.png', 'write-portfolio/assets/portfolio-decision.png',
+    'write-portfolio/assets/portfolio-results.png', 'write-portfolio/assets/visuals.json',
+    'write-portfolio/assets/conversion.drawio', 'write-portfolio/assets/conversion.svg',
+    'architecture-diagram/references/layout-selection.md',
+    ...['system-overview', 'deployment', 'control-loop', 'parallel-processing',
+      'before-after', 'shared-resource', 'data-pipeline'].flatMap(name =>
+      ['drawio','svg'].map(ext => 'architecture-diagram/assets/' + name + '.' + ext))
+  ]) {
+    assert.deepEqual(await readFile(join(home,'.agents/skills',path)), await readFile(join(root,'skills',path)), path);
+  }
   const shared = join(home, '.agents/skills');
   const checkWorkflow = async () => {
     for (const file of ['verify/SKILL.md', 'verify/assets/VERIFY.md', 'verify/references/report.md', 'verify/references/execution.md',
@@ -88,6 +101,10 @@ try {
   await checkExplanationSkills();
   const career = join(home, '.agents/skills/career');
   const checkCareer = async () => {
+    for (const file of ['SKILL.md', 'scripts/plan.mjs']) {
+      const path = join('skills/apply-job', file);
+      assert.equal(await readFile(join(home, '.agents', path), 'utf8'), await readFile(join(root, path), 'utf8'));
+    }
     for (const file of ['SKILL.md', 'assets/jd-snapshot.md', 'assets/jd-analysis.md']) {
       const path = join('skills/analyze-job-description', file);
       assert.equal(await readFile(join(home, '.agents', path), 'utf8'), await readFile(join(root, path), 'utf8'));
@@ -146,6 +163,7 @@ try {
   await rm(join(home, '.agents/skills/write-resume'), { recursive: true });
   await rm(join(home, '.agents/skills/write-portfolio'), { recursive: true });
   await rm(join(home, '.agents/skills/analyze-job-description'), { recursive: true });
+  await rm(join(home, '.agents/skills/apply-job'), { recursive: true });
   await rm(career, { recursive: true });
   const updated = run(['update']);
   assert.equal(updated.status, 0, updated.stderr);
@@ -161,7 +179,7 @@ try {
   assert.deepEqual(JSON.parse(summary), { ready: true, pending: [] });
   const statuses = JSON.parse(run(['status']).stdout);
   await checkExplanationSkills();
-  assert.deepEqual(statuses.map(s => s.name).sort(), ['analyze-job-description', 'architecture-diagram', 'build-learning-materials', 'career', 'knowledge-lookup', 'learning-capture', 'project-coordinator', 'technical-explainer', 'verify', 'write-portfolio', 'write-resume']);
+  assert.deepEqual(statuses.map(s => s.name).sort(), ['analyze-job-description', 'apply-job', 'architecture-diagram', 'build-learning-materials', 'career', 'knowledge-lookup', 'learning-capture', 'project-coordinator', 'technical-explainer', 'verify', 'write-portfolio', 'write-resume']);
   await checkCareer();
   for (const file of ['verify/scripts/check.mjs', 'verify/assets/VERIFY.md', 'project-coordinator/SKILL.md',
     'project-coordinator/assets/completion-report.md']) {

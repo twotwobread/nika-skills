@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile>
+  <diagram name="Receipt delivery" id="before-after">
+    <mxGraphModel pageWidth="720" pageHeight="310" page="1" grid="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" vertex="1" value="Receipt delivery" style="rounded=1;arcSize=12;fillColor=none;strokeColor=none;fontColor=#234c70;fontFamily=DejaVu Sans;fontStyle=1;fontSize=25;align=left;">
+          <mxGeometry x="20" y="8" width="680" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="old" parent="1" vertex="1" value="Before   /   Sender blocks checkout" style="rounded=1;arcSize=12;fillColor=#fbf1df;strokeColor=#e5cda0;fontColor=#775220;fontFamily=DejaVu Sans;fontStyle=1;fontSize=14;align=left;verticalAlign=top;spacingTop=9;spacingLeft=12;container=1;">
+          <mxGeometry x="18" y="55" width="684" height="111" as="geometry" />
+        </mxCell>
+        <mxCell id="oldc" parent="old" vertex="1" value="Checkout" style="rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#775220;fontColor=#775220;fontFamily=DejaVu Sans;fontStyle=1;fontSize=17;align=center;">
+          <mxGeometry x="20" y="42" width="142" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="olds" parent="old" vertex="1" value="Receipt sender" style="rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#775220;fontColor=#775220;fontFamily=DejaVu Sans;fontStyle=1;fontSize=17;align=center;">
+          <mxGeometry x="502" y="42" width="161" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="oldc-olds" parent="1" edge="1" source="oldc" target="olds" value="send inline" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#426171;fontFamily=DejaVu Sans;fontColor=#334e60;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0.0" y="-15.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="new" parent="1" vertex="1" value="After   /   Queue decouples delivery" style="rounded=1;arcSize=12;fillColor=#e6f4ef;strokeColor=#afd8c8;fontColor=#205947;fontFamily=DejaVu Sans;fontStyle=1;fontSize=14;align=left;verticalAlign=top;spacingTop=9;spacingLeft=12;container=1;">
+          <mxGeometry x="18" y="181" width="684" height="111" as="geometry" />
+        </mxCell>
+        <mxCell id="newc" parent="new" vertex="1" value="Checkout" style="rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#205947;fontColor=#205947;fontFamily=DejaVu Sans;fontStyle=1;fontSize=17;align=center;">
+          <mxGeometry x="20" y="42" width="142" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="news" parent="new" vertex="1" value="Receipt sender" style="rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#205947;fontColor=#205947;fontFamily=DejaVu Sans;fontStyle=1;fontSize=17;align=center;">
+          <mxGeometry x="502" y="42" width="161" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="queue" parent="new" vertex="1" value="Receipt queue" style="rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#205947;fontColor=#205947;fontFamily=DejaVu Sans;fontStyle=1;fontSize=17;align=center;">
+          <mxGeometry x="255" y="42" width="170" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="newc-queue" parent="1" edge="1" source="newc" target="queue" value="enqueue" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#426171;fontFamily=DejaVu Sans;fontColor=#334e60;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-0.5" y="-15.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="queue-news" parent="1" edge="1" source="queue" target="news" value="deliver" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#426171;fontFamily=DejaVu Sans;fontColor=#334e60;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0.5" y="-15.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="282" viewBox="0 0 720 282" font-family="DejaVu Sans">
+  <title>Print proof release</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#426171" />
+    </marker>
+  </defs>
+  <g id="title">
+    <text x="22" y="35.5" fill="#234c70" font-weight="bold" font-size="25" text-anchor="start">Print proof release</text>
+  </g>
+  <g id="checks">
+    <rect x="238" y="54" width="245" height="208" rx="6" fill="#eaf3fa" stroke="#b7d3e7" />
+    <text x="250" y="78" fill="#234c70" font-weight="bold" font-size="14" text-anchor="start">Independent checks</text>
+    <g id="color">
+      <rect x="273" y="99" width="173" height="48" rx="6" fill="#ffffff" stroke="#234c70" />
+      <text x="359.5" y="128.78" fill="#234c70" font-weight="bold" font-size="17" text-anchor="middle">Color check</text>
+    </g>
+    <g id="font">
+      <rect x="273" y="187" width="173" height="48" rx="6" fill="#ffffff" stroke="#234c70" />
+      <text x="359.5" y="216.78" fill="#234c70" font-weight="bold" font-size="17" text-anchor="middle">Font check</text>
+    </g>
+  </g>
+  <g id="intake">
+    <rect x="16" y="140" width="143" height="48" rx="6" fill="#ffffff" stroke="#234c70" />
+    <text x="87.5" y="169.78" fill="#234c70" font-weight="bold" font-size="17" text-anchor="middle">Proof intake</text>
+  </g>
+  <g id="gate">
+    <rect x="550" y="140" width="151" height="48" rx="6" fill="#ffffff" stroke="#205947" />
+    <text x="625.5" y="169.78" fill="#205947" font-weight="bold" font-size="17" text-anchor="middle">Release gate</text>
+  </g>
+  <g id="intake-color" data-source="intake" data-target="color">
+    <path d="M159 164 L194 164 L194 123 L273 123" fill="none" stroke="#426171" stroke-width="2" marker-end="url(#arrow)" />
+    <text x="215" y="114" fill="#334e60" text-anchor="middle" font-size="14">proof</text>
+  </g>
+  <g id="color-gate" data-source="color" data-target="gate">
+    <path d="M446 123 L519 123 L519 164 L550 164" fill="none" stroke="#426171" stroke-width="2" marker-end="url(#arrow)" />
+    <text x="498" y="114" fill="#334e60" text-anchor="middle" font-size="14">pass</text>
+  </g>
+  <g id="intake-font" data-source="intake" data-target="font">
+    <path d="M159 164 L194 164 L194 211 L273 211" fill="none" stroke="#426171" stroke-width="2" marker-end="url(#arrow)" />
+    <text x="215" y="202" fill="#334e60" text-anchor="middle" font-size="14">proof</text>
+  </g>
+  <g id="font-gate" data-source="font" data-target="gate">
+    <path d="M446 211 L519 211 L519 164 L550 164" fill="none" stroke="#426171" stroke-width="2" marker-end="url(#arrow)" />
+    <text x="498" y="202" fill="#334e60" text-anchor="middle" font-size="14">pass</text>
+  </g>
+</svg>

@@ -1,0 +1,64 @@
+<mxfile compressed="false">
+  <diagram id="preflight" name="독립 검사 분리">
+    <mxGraphModel pageWidth="960" pageHeight="392">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" value="업로드 승인  /  독립 검사를 분리해도 최종 판정은 두 결과를 기다린다" vertex="1" style="rounded=1;arcSize=14;fillColor=#ffffff;strokeColor=#ffffff;fontColor=#16324a;fontSize=20;fontFamily=Noto Sans CJK KR;align=left;fontStyle=1;">
+          <mxGeometry x="18" y="8" width="900" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="old" parent="1" value="변경 전    순차 검사   ·   앞 단계가 끝나야 다음 검사 시작" vertex="1" style="rounded=1;arcSize=14;fillColor=#f0f4f8;strokeColor=#8396a9;fontColor=#16324a;fontSize=15;fontFamily=Noto Sans CJK KR;align=left;verticalAlign=top;spacingLeft=14;spacingTop=8;fontStyle=1;">
+          <mxGeometry x="18" y="56" width="914" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="oldstart" parent="old" value="파일 접수" vertex="1" style="rounded=1;arcSize=14;fillColor=#ffffff;strokeColor=#8396a9;fontColor=#16324a;fontSize=15;fontFamily=Noto Sans CJK KR;fontStyle=1;">
+          <mxGeometry x="19" y="60" width="166" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="olda" parent="old" value="형식 검사" vertex="1" style="rounded=1;arcSize=14;fillColor=#ffffff;strokeColor=#8396a9;fontColor=#16324a;fontSize=15;fontFamily=Noto Sans CJK KR;fontStyle=1;">
+          <mxGeometry x="240" y="60" width="166" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="oldb" parent="old" value="서명 검사" vertex="1" style="rounded=1;arcSize=14;fillColor=#ffffff;strokeColor=#8396a9;fontColor=#16324a;fontSize=15;fontFamily=Noto Sans CJK KR;fontStyle=1;">
+          <mxGeometry x="469" y="60" width="166" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="oldend" parent="old" value="승인 여부 결정" vertex="1" style="rounded=1;arcSize=14;fillColor=#c5e0f6;strokeColor=#8396a9;fontColor=#16324a;fontSize=15;fontFamily=Noto Sans CJK KR;fontStyle=1;">
+          <mxGeometry x="704" y="60" width="166" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="old0" parent="old" edge="1" source="oldstart" target="olda" style="endArrow=block;strokeColor=#476175;strokeWidth=1.6;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="old1" parent="old" edge="1" source="olda" target="oldb" style="endArrow=block;strokeColor=#476175;strokeWidth=1.6;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="old2" parent="old" edge="1" source="oldb" target="oldend" style="endArrow=block;strokeColor=#476175;strokeWidth=1.6;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="new" parent="1" value="변경 후    동시 검사   ·   한 검사라도 실패하면 승인 보류" vertex="1" style="rounded=1;arcSize=14;fillColor=#e1f6f2;strokeColor=#008372;fontColor=#16324a;fontSize=15;fontFamily=Noto Sans CJK KR;align=left;verticalAlign=top;spacingLeft=14;spacingTop=8;fontStyle=1;">
+          <mxGeometry x="18" y="204" width="914" height="176" as="geometry" />
+        </mxCell>
+        <mxCell id="newstart" parent="new" value="파일 접수" vertex="1" style="rounded=1;arcSize=14;fillColor=#ffffff;strokeColor=#008372;fontColor=#16324a;fontSize=15;fontFamily=Noto Sans CJK KR;fontStyle=1;">
+          <mxGeometry x="19" y="82" width="166" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="newa" parent="new" value="형식 검사" vertex="1" style="rounded=1;arcSize=14;fillColor=#ffffff;strokeColor=#008372;fontColor=#16324a;fontSize=15;fontFamily=Noto Sans CJK KR;fontStyle=1;">
+          <mxGeometry x="340" y="46" width="166" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="newb" parent="new" value="서명 검사" vertex="1" style="rounded=1;arcSize=14;fillColor=#ffffff;strokeColor=#008372;fontColor=#16324a;fontSize=15;fontFamily=Noto Sans CJK KR;fontStyle=1;">
+          <mxGeometry x="340" y="112" width="166" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="newend" parent="new" value="승인 여부 결정" vertex="1" style="rounded=1;arcSize=14;fillColor=#93e3d1;strokeColor=#008372;fontColor=#16324a;fontSize=15;fontFamily=Noto Sans CJK KR;fontStyle=1;">
+          <mxGeometry x="704" y="82" width="166" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="new0" parent="new" edge="1" source="newstart" target="newa" style="endArrow=block;strokeColor=#476175;strokeWidth=1.6;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="new1" parent="new" edge="1" source="newstart" target="newb" style="endArrow=block;strokeColor=#476175;strokeWidth=1.6;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="new2" parent="new" edge="1" source="newa" target="newend" style="endArrow=block;strokeColor=#476175;strokeWidth=1.6;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="new3" parent="new" edge="1" source="newb" target="newend" style="endArrow=block;strokeColor=#476175;strokeWidth=1.6;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

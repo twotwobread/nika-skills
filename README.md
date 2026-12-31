@@ -22,6 +22,8 @@ Nika Skills `0.7.2`는 **learning-capture**, **knowledge-lookup**, **build-learn
 
 [이 저장소에서 실행하기](docs/VERIFY.md) · [계획과 결과의 JSON 형식](skills/verify/references/report.md)
 
+현재 소스에는 다음 릴리스에 포함할 **apply-job**과 지원 서류 검수 도구가 추가되었습니다.
+
 ## 아키텍처 다이어그램
 
 `architecture-diagram`은 설계의 독자와 질문을 먼저 정하고, 구조·호출 순서·상태 변화 등 질문에 맞는 그림을 그린 뒤 실제 시나리오로 검토합니다. 기본 출력은 편집 가능한 Mermaid입니다. 강의나 Vault에 접속하지 않고 사용할 수 있습니다.
@@ -43,7 +45,11 @@ Nika Skills `0.7.2`는 **learning-capture**, **knowledge-lookup**, **build-learn
 
 [analyze-job-description](skills/analyze-job-description/SKILL.md)은 지정된 URL·Notion 공고·파일에서 요구사항과 해석을 구분하고 원문과 분석 버전을 독립적으로 추적합니다. 공고만 분석할 때는 개인 경력이 필요 없습니다. 맞춤 요청에는 전체 프로젝트의 기여와 근거를 검토해 문서별 작성 전략을 제안합니다.
 
-`career`는 명시적으로 요청할 때만 개인 Obsidian career wiki의 검토된 사실과 출처를 바탕으로 MLOps·Kubernetes·AI Platform 직무별 또는 JD 맞춤 이력서·포트폴리오 초안을 작성하는 지침입니다. Notion은 기존 수집기와 공고·지원 상태 원장, Drive는 원본·생성 문서 보관소로 유지합니다. 작성 시 [write-resume](skills/write-resume/SKILL.md)·[write-portfolio](skills/write-portfolio/SKILL.md)를 작업별로 실제 읽고 사용하며, 작성 규칙과 Typst 템플릿은 해당 번들만 기준으로 삼습니다. Drive의 종전 규칙 경로는 폐기합니다. 한국어 기본·요청 언어, 이력서·포트폴리오 A4 세로만 사용하며 다이어그램 신규·수정은 [Nika Skills architecture-diagram](skills/architecture-diagram/SKILL.md) 사용이 필수입니다.
+[apply-job](skills/apply-job/SKILL.md)은 개인 Google Drive의 `career/job-briefings/YYYY/MM/YYYY-MM-DD.md`를 읽습니다. 예를 들어 `$apply-job 최근 7일 Dot 브리핑에서 미지원 직무와 공식 지원 경로를 확인해 줘`라고 요청하세요. 에이전트의 Drive 읽기와 공개 웹 조회 도구를 사용합니다. 로그인·양식 입력·제출은 하지 않습니다.
+
+`career`는 명시적으로 요청할 때만 개인 Obsidian career wiki의 검토된 사실과 출처를 바탕으로 MLOps·Kubernetes·AI Platform 직무별 또는 JD 맞춤 이력서·포트폴리오 초안을 작성하는 지침입니다. 개인 Dot 지원 흐름은 Drive에서 브리핑·지원 이력·제출 문서를 관리합니다. 공유 공고 관리 요청에는 기존 Notion 절차를 사용합니다. 작성 시 [write-resume](skills/write-resume/SKILL.md)·[write-portfolio](skills/write-portfolio/SKILL.md)를 작업별로 실제 읽고 사용하며, 작성 규칙과 Typst 템플릿은 해당 번들만 기준으로 삼습니다. Drive의 종전 규칙 경로는 폐기합니다. 한국어 기본·요청 언어, 이력서·포트폴리오 A4 세로만 사용하며 다이어그램 신규·수정은 [Nika Skills architecture-diagram](skills/architecture-diagram/SKILL.md) 사용이 필수입니다.
+
+지정한 Drive의 `career/references/{resume,portfolio,architecture-diagrams}/`에서 작업별 참고 자료를 열고 [디자인 적용 내역을 검토](skills/career/references/design-sources.md)합니다. 접근할 수 없으면 동봉한 가상 사례와 [편집 가능한 도식 7종](skills/architecture-diagram/references/layout-selection.md)을 사용합니다. 개인 자료는 배포본에 포함하지 않습니다.
 
 지원 문서는 지정 Drive의 공통 프로필과 위키의 [전체 프로젝트·경험](skills/career/references/inventory.md)을 대조해 직접 구성합니다. 기존 범용 문서는 선택 자료입니다. JD 맞춤 요청에는 [analyze-job-description](skills/analyze-job-description/SKILL.md)을 적용하며 승인된 원문 스냅샷과 분석은 지원 건별 비공개 폴더에서 별도 Markdown 버전으로 관리합니다.
 
@@ -111,6 +117,7 @@ npx @suyoung9137/nika-skills@latest update
 ```text
 skills/verify/              # 사용자 흐름 검증 및 결과 검사기
 skills/project-coordinator/ # 업무 위임·검증·재작업 조율
+skills/apply-job/           # Drive의 Dot 브리핑 검토와 지원 준비
 skills/career/              # 옵트인 경력 근거 검토·이력서·포폴 작성 지침
 skills/architecture-diagram/ # 설계 다이어그램 작성·검토 지침과 예시
 skills/technical-explainer/  # 기술 설명과 실습 지침, 대화 예시

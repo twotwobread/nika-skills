@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="231" viewBox="0 0 720 231" font-family="DejaVu Sans">
+  <title>Hourly energy usage</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#426171" />
+    </marker>
+  </defs>
+  <g id="title">
+    <text x="22" y="35.5" fill="#234c70" font-weight="bold" font-size="25" text-anchor="start">Hourly energy usage</text>
+  </g>
+  <g id="batch">
+    <rect x="168" y="57" width="373" height="150" rx="6" fill="#eaf3fa" stroke="#b7d3e7" />
+    <text x="180" y="81" fill="#234c70" font-weight="bold" font-size="14" text-anchor="start">Hourly aggregation</text>
+    <g id="window">
+      <rect x="183" y="122" width="156" height="48" rx="6" fill="#ffffff" stroke="#234c70" />
+      <text x="261.0" y="151.78" fill="#234c70" font-weight="bold" font-size="15" text-anchor="middle">Window builder</text>
+    </g>
+    <g id="totals">
+      <rect x="404" y="122" width="124" height="48" rx="6" fill="#ffffff" stroke="#234c70" />
+      <text x="466.0" y="151.78" fill="#234c70" font-weight="bold" font-size="15" text-anchor="middle">Hourly totals</text>
+    </g>
+  </g>
+  <g id="meter">
+    <rect x="9" y="122" width="120" height="48" rx="6" fill="#ffffff" stroke="#234c70" />
+    <text x="69.0" y="151.78" fill="#234c70" font-weight="bold" font-size="15" text-anchor="middle">Meter feed</text>
+  </g>
+  <g id="report">
+    <rect x="574" y="122" width="139" height="48" rx="6" fill="#ffffff" stroke="#205947" />
+    <text x="643.5" y="151.78" fill="#205947" font-weight="bold" font-size="15" text-anchor="middle">Usage report</text>
+  </g>
+  <g id="meter-window" data-source="meter" data-target="window">
+    <path d="M129 146 L183 146" fill="none" stroke="#426171" stroke-width="2" marker-end="url(#arrow)" />
+    <text x="154" y="137" fill="#334e60" text-anchor="middle" font-size="14">kWh</text>
+  </g>
+  <g id="window-totals" data-source="window" data-target="totals">
+    <path d="M339 146 L404 146" fill="none" stroke="#426171" stroke-width="2" marker-end="url(#arrow)" />
+    <text x="371" y="137" fill="#334e60" text-anchor="middle" font-size="14">sum</text>
+  </g>
+  <g id="totals-report" data-source="totals" data-target="report">
+    <path d="M528 146 L574 146" fill="none" stroke="#426171" stroke-width="2" marker-end="url(#arrow)" />
+    <text x="551" y="137" fill="#334e60" text-anchor="middle" font-size="14">read</text>
+  </g>
+</svg>

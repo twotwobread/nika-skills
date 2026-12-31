@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile>
+  <diagram name="Regional booking fleet" id="deployment">
+    <mxGraphModel pageWidth="720" pageHeight="310" page="1" grid="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" vertex="1" value="Regional booking fleet" style="rounded=1;arcSize=12;fillColor=none;strokeColor=none;fontColor=#234c70;fontFamily=DejaVu Sans;fontStyle=1;fontSize=25;align=left;">
+          <mxGeometry x="20" y="8" width="680" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="region" parent="1" vertex="1" value="Booking region" style="rounded=1;arcSize=12;fillColor=#f0f3f6;strokeColor=#c9d4dc;fontColor=#455767;fontFamily=DejaVu Sans;fontStyle=1;fontSize=14;align=left;verticalAlign=top;spacingTop=9;spacingLeft=12;container=1;">
+          <mxGeometry x="224" y="53" width="476" height="241" as="geometry" />
+        </mxCell>
+        <mxCell id="zoneA" parent="region" vertex="1" value="Availability zone A" style="rounded=1;arcSize=12;fillColor=#eaf3fa;strokeColor=#b7d3e7;fontColor=#234c70;fontFamily=DejaVu Sans;fontStyle=1;fontSize=14;align=left;verticalAlign=top;spacingTop=9;spacingLeft=12;container=1;">
+          <mxGeometry x="116" y="36" width="338" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="A" parent="zoneA" vertex="1" value="Booking replica A" style="rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#234c70;fontColor=#234c70;fontFamily=DejaVu Sans;fontStyle=1;fontSize=17;align=center;">
+          <mxGeometry x="80" y="33" width="203" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="zoneB" parent="region" vertex="1" value="Availability zone B" style="rounded=1;arcSize=12;fillColor=#e6f4ef;strokeColor=#afd8c8;fontColor=#205947;fontFamily=DejaVu Sans;fontStyle=1;fontSize=14;align=left;verticalAlign=top;spacingTop=9;spacingLeft=12;container=1;">
+          <mxGeometry x="116" y="133" width="338" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="B" parent="zoneB" vertex="1" value="Booking replica B" style="rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#234c70;fontColor=#234c70;fontFamily=DejaVu Sans;fontStyle=1;fontSize=17;align=center;">
+          <mxGeometry x="80" y="33" width="203" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="router" parent="1" vertex="1" value="Traffic router" style="rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#234c70;fontColor=#234c70;fontFamily=DejaVu Sans;fontStyle=1;fontSize=17;align=center;">
+          <mxGeometry x="18" y="170" width="156" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="router-A" parent="1" edge="1" source="router" target="A" value="route" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#426171;fontFamily=DejaVu Sans;fontColor=#334e60;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="252" y="194" />
+              <mxPoint x="252" y="146" />
+            </Array>
+            <mxPoint x="29.0" y="-13.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="router-B" parent="1" edge="1" source="router" target="B" value="route" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#426171;fontFamily=DejaVu Sans;fontColor=#334e60;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="252" y="194" />
+              <mxPoint x="252" y="243" />
+            </Array>
+            <mxPoint x="29.5" y="-13.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

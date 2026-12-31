@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="280" viewBox="0 0 720 280" font-family="DejaVu Sans">
+  <title>Queue lag regulation</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#426171" />
+    </marker>
+  </defs>
+  <g id="title">
+    <text x="22" y="35.5" fill="#234c70" font-weight="bold" font-size="25" text-anchor="start">Queue lag regulation</text>
+  </g>
+  <g id="controller">
+    <rect x="18" y="58" width="430" height="134" rx="6" fill="#eaf3fa" stroke="#b7d3e7" />
+    <text x="30" y="82" fill="#234c70" font-weight="bold" font-size="14" text-anchor="start">Autoscaler</text>
+    <g id="monitor">
+      <rect x="34" y="111" width="146" height="48" rx="6" fill="#ffffff" stroke="#234c70" />
+      <text x="107.0" y="140.78" fill="#234c70" font-weight="bold" font-size="17" text-anchor="middle">Lag monitor</text>
+    </g>
+    <g id="policy">
+      <rect x="280" y="111" width="149" height="48" rx="6" fill="#ffffff" stroke="#234c70" />
+      <text x="354.5" y="140.78" fill="#234c70" font-weight="bold" font-size="17" text-anchor="middle">Scale policy</text>
+    </g>
+  </g>
+  <g id="pool">
+    <rect x="538" y="111" width="163" height="48" rx="6" fill="#ffffff" stroke="#205947" />
+    <text x="619.5" y="140.78" fill="#205947" font-weight="bold" font-size="17" text-anchor="middle">Worker pool</text>
+  </g>
+  <g id="monitor-policy" data-source="monitor" data-target="policy">
+    <path d="M180 135 L280 135" fill="none" stroke="#426171" stroke-width="2" marker-end="url(#arrow)" />
+    <text x="230" y="125" fill="#334e60" text-anchor="middle" font-size="14">lag</text>
+  </g>
+  <g id="policy-pool" data-source="policy" data-target="pool">
+    <path d="M429 135 L538 135" fill="none" stroke="#426171" stroke-width="2" marker-end="url(#arrow)" />
+    <text x="482" y="125" fill="#334e60" text-anchor="middle" font-size="14">resize</text>
+  </g>
+  <g id="pool-monitor" data-source="pool" data-target="monitor">
+    <path d="M619.5 159 L619.5 240 L107 240 L107 159" fill="none" stroke="#426171" stroke-width="2" marker-end="url(#arrow)" />
+    <text x="351" y="228" fill="#334e60" text-anchor="middle" font-size="14">report backlog</text>
+  </g>
+</svg>

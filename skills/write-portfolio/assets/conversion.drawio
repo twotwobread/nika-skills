@@ -1,0 +1,82 @@
+<mxfile>
+  <diagram name="문서 변환과 재조회" id="conversion">
+    <mxGraphModel pageWidth="840" pageHeight="400" grid="0" page="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="front" parent="1" vertex="1" value="01    요청 처리" style="rounded=1;arcSize=12;strokeColor=none;fillColor=#edf4ff;fontColor=#275b9b;fontStyle=1;fontSize=18;fontFamily=Noto Sans CJK KR;container=1;align=left;verticalAlign=top;spacingTop=8;spacingLeft=12;">
+          <mxGeometry x="190" y="8" width="307" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="back" parent="1" vertex="1" value="02    비동기 변환" style="rounded=1;arcSize=12;strokeColor=none;fillColor=#e2f6ef;fontColor=#086960;fontStyle=1;fontSize=18;fontFamily=Noto Sans CJK KR;container=1;align=left;verticalAlign=top;spacingTop=8;spacingLeft=12;">
+          <mxGeometry x="190" y="172" width="307" height="222" as="geometry" />
+        </mxCell>
+        <mxCell id="storage" parent="1" vertex="1" value="03    상태와 결과 보관" style="rounded=1;arcSize=12;strokeColor=none;fillColor=#f4effc;fontColor=#694f94;fontStyle=1;fontSize=18;fontFamily=Noto Sans CJK KR;container=1;align=left;verticalAlign=top;spacingTop=8;spacingLeft=12;">
+          <mxGeometry x="519" y="8" width="313" height="386" as="geometry" />
+        </mxCell>
+        <mxCell id="editor" parent="1" vertex="1" value="문서 편집기" style="rounded=1;arcSize=12;strokeColor=#275b9b;fillColor=#ffffff;fontColor=#275b9b;fontStyle=1;fontSize=18;fontFamily=Noto Sans CJK KR;">
+          <mxGeometry x="5" y="64" width="114" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="api" parent="front" vertex="1" value="작업 접수 및 조회" style="rounded=1;arcSize=12;strokeColor=#275b9b;fillColor=#275b9b;fontColor=#ffffff;fontStyle=1;fontSize=18;fontFamily=Noto Sans CJK KR;">
+          <mxGeometry x="23" y="56" width="184" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="queue" parent="back" vertex="1" value="변환 대기열" style="rounded=1;arcSize=12;strokeColor=#086960;fillColor=#ffffff;fontColor=#086960;fontStyle=1;fontSize=18;fontFamily=Noto Sans CJK KR;">
+          <mxGeometry x="23" y="49" width="184" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="worker" parent="back" vertex="1" value="문서 변환 처리기" style="rounded=1;arcSize=12;strokeColor=#086960;fillColor=#086960;fontColor=#ffffff;fontStyle=1;fontSize=18;fontFamily=Noto Sans CJK KR;">
+          <mxGeometry x="23" y="148" width="184" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="state" parent="storage" vertex="1" value="작업 상태 저장소" style="rounded=1;arcSize=12;strokeColor=#694f94;fillColor=#ffffff;fontColor=#694f94;fontStyle=1;fontSize=18;fontFamily=Noto Sans CJK KR;">
+          <mxGeometry x="30" y="56" width="176" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="result" parent="storage" vertex="1" value="결과 파일 저장소" style="rounded=1;arcSize=12;strokeColor=#694f94;fillColor=#ffffff;fontColor=#694f94;fontStyle=1;fontSize=18;fontFamily=Noto Sans CJK KR;">
+          <mxGeometry x="30" y="312" width="176" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="editor-api" parent="1" edge="1" source="editor" target="api" value="제출·조회" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeWidth=2.2;rounded=0;fontSize=16;fontFamily=Noto Sans CJK KR;strokeColor=#275b9b;fontColor=#275b9b;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0.0" y="-17.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="api-state" parent="1" edge="1" source="api" target="state" value="ID로 상태 확인" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeWidth=2.2;rounded=0;fontSize=16;fontFamily=Noto Sans CJK KR;strokeColor=#275b9b;fontColor=#275b9b;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1.0" y="-17.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="api-queue" parent="1" edge="1" source="api" target="queue" value="신규 작업 등록" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeWidth=2.2;rounded=0;fontSize=16;fontFamily=Noto Sans CJK KR;strokeColor=#275b9b;fontColor=#275b9b;exitX=0.75;exitY=1;entryX=0.75;entryY=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="60.0" y="-30.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="queue-worker" parent="1" edge="1" source="queue" target="worker" value="전달" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeWidth=2.2;rounded=0;fontSize=16;fontFamily=Noto Sans CJK KR;strokeColor=#086960;fontColor=#086960;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="33.0" y="-0.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="worker-result" parent="1" edge="1" source="worker" target="result" value="결과 기록" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeWidth=2.2;rounded=0;fontSize=16;fontFamily=Noto Sans CJK KR;strokeColor=#086960;fontColor=#086960;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1.0" y="-16.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="api-result" parent="1" edge="1" source="api" target="result" value="완료 파일 조회" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeWidth=2.2;rounded=0;fontSize=16;fontFamily=Noto Sans CJK KR;strokeColor=#694f94;fontColor=#694f94;dashed=1;exitX=1;exitY=0.85;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="461" y="113.3" />
+              <mxPoint x="461" y="248" />
+              <mxPoint x="637" y="248" />
+            </Array>
+            <mxPoint x="65.3" y="-17.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="worker-state" parent="1" edge="1" source="worker" target="state" value="완료 처리" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeWidth=2.2;rounded=0;fontSize=16;fontFamily=Noto Sans CJK KR;strokeColor=#086960;fontColor=#086960;exitX=0.5;exitY=1;entryX=1;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="305" y="385" />
+              <mxPoint x="798" y="385" />
+              <mxPoint x="798" y="93" />
+            </Array>
+            <mxPoint x="27.5" y="-90.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

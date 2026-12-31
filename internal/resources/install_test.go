@@ -29,7 +29,7 @@ func TestInstallRepeatableAndShared(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := []string{"analyze-job-description", "architecture-diagram", "build-learning-materials", "career", "knowledge-lookup", "learning-capture", "project-coordinator", "technical-explainer", "verify", "write-portfolio", "write-resume"}
+	want := []string{"analyze-job-description", "apply-job", "architecture-diagram", "build-learning-materials", "career", "knowledge-lookup", "learning-capture", "project-coordinator", "technical-explainer", "verify", "write-portfolio", "write-resume"}
 	if len(entries) != len(want) {
 		t.Fatalf("shared skills: got %d want %d", len(entries), len(want))
 	}
@@ -40,6 +40,8 @@ func TestInstallRepeatableAndShared(t *testing.T) {
 	}
 	for _, path := range []string{
 		filepath.Join(home, ".agents/skills/analyze-job-description/SKILL.md"),
+		filepath.Join(home, ".agents/skills/apply-job/SKILL.md"),
+		filepath.Join(home, ".agents/skills/apply-job/scripts/plan.mjs"),
 		filepath.Join(home, ".agents/skills/analyze-job-description/assets/jd-snapshot.md"),
 		filepath.Join(home, ".agents/skills/analyze-job-description/assets/jd-analysis.md"),
 		filepath.Join(home, ".agents/skills/verify/assets/VERIFY.md"),

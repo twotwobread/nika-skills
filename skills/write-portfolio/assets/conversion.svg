@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 400" font-family="Noto Sans CJK KR">
+  <defs>
+    <marker id="a0" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#275b9b" />
+    </marker>
+    <marker id="a1" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#086960" />
+    </marker>
+    <marker id="a2" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#694f94" />
+    </marker>
+  </defs>
+  <g id="front">
+    <rect x="190" y="8" width="307" height="146" rx="9" fill="#edf4ff" stroke="none" />
+    <text x="204" y="34" text-anchor="start" font-weight="700" font-size="18" fill="#275b9b">01    요청 처리</text>
+    <g id="api">
+      <rect x="213" y="64" width="184" height="58" rx="9" fill="#275b9b" stroke="#275b9b" />
+      <text x="305.0" y="99.0" text-anchor="middle" font-weight="700" font-size="18" fill="#ffffff">작업 접수 및 조회</text>
+    </g>
+  </g>
+  <g id="back">
+    <rect x="190" y="172" width="307" height="222" rx="9" fill="#e2f6ef" stroke="none" />
+    <text x="204" y="198" text-anchor="start" font-weight="700" font-size="18" fill="#086960">02    비동기 변환</text>
+    <g id="queue">
+      <rect x="213" y="221" width="184" height="52" rx="9" fill="#ffffff" stroke="#086960" />
+      <text x="305.0" y="253.0" text-anchor="middle" font-weight="700" font-size="18" fill="#086960">변환 대기열</text>
+    </g>
+    <g id="worker">
+      <rect x="213" y="320" width="184" height="52" rx="9" fill="#086960" stroke="#086960" />
+      <text x="305.0" y="352.0" text-anchor="middle" font-weight="700" font-size="18" fill="#ffffff">문서 변환 처리기</text>
+    </g>
+  </g>
+  <g id="storage">
+    <rect x="519" y="8" width="313" height="386" rx="9" fill="#f4effc" stroke="none" />
+    <text x="533" y="34" text-anchor="start" font-weight="700" font-size="18" fill="#694f94">03    상태와 결과 보관</text>
+    <g id="state">
+      <rect x="549" y="64" width="176" height="58" rx="9" fill="#ffffff" stroke="#694f94" />
+      <text x="637.0" y="99.0" text-anchor="middle" font-weight="700" font-size="18" fill="#694f94">작업 상태 저장소</text>
+    </g>
+    <g id="result">
+      <rect x="549" y="320" width="176" height="52" rx="9" fill="#ffffff" stroke="#694f94" />
+      <text x="637.0" y="352.0" text-anchor="middle" font-weight="700" font-size="18" fill="#694f94">결과 파일 저장소</text>
+    </g>
+  </g>
+  <g id="editor">
+    <rect x="5" y="64" width="114" height="58" rx="9" fill="#ffffff" stroke="#275b9b" />
+    <text x="62.0" y="99.0" text-anchor="middle" font-weight="700" font-size="18" fill="#275b9b">문서 편집기</text>
+  </g>
+  <g id="editor-api" data-source="editor" data-target="api">
+    <path d="M119 93.0 L213 93.0" stroke="#275b9b" fill="none" stroke-width="2.2" marker-end="url(#a0)" />
+    <text x="166" y="81" text-anchor="middle" font-weight="500" font-size="16" fill="#275b9b">제출·조회</text>
+  </g>
+  <g id="api-state" data-source="api" data-target="state">
+    <path d="M397 93.0 L549 93.0" stroke="#275b9b" fill="none" stroke-width="2.2" marker-end="url(#a0)" />
+    <text x="474" y="81" text-anchor="middle" font-weight="500" font-size="16" fill="#275b9b">ID로 상태 확인</text>
+  </g>
+  <g id="api-queue" data-source="api" data-target="queue">
+    <path d="M351.0 122 L351.0 221" stroke="#275b9b" fill="none" stroke-width="2.2" marker-end="url(#a0)" />
+    <text x="411" y="146" text-anchor="middle" font-weight="500" font-size="16" fill="#275b9b">신규 작업 등록</text>
+  </g>
+  <g id="queue-worker" data-source="queue" data-target="worker">
+    <path d="M305.0 273 L305.0 320" stroke="#086960" fill="none" stroke-width="2.2" marker-end="url(#a1)" />
+    <text x="338" y="301" text-anchor="middle" font-weight="500" font-size="16" fill="#086960">전달</text>
+  </g>
+  <g id="worker-result" data-source="worker" data-target="result">
+    <path d="M397 346.0 L549 346.0" stroke="#086960" fill="none" stroke-width="2.2" marker-end="url(#a1)" />
+    <text x="474" y="335" text-anchor="middle" font-weight="500" font-size="16" fill="#086960">결과 기록</text>
+  </g>
+  <g id="api-result" data-source="api" data-target="result">
+    <path d="M397 113.3 L461 113.3 L461 248 L637 248 L637.0 320" stroke="#694f94" fill="none" stroke-width="2.2" marker-end="url(#a2)" stroke-dasharray="6 4" />
+    <text x="551" y="236" text-anchor="middle" font-weight="500" font-size="16" fill="#694f94">완료 파일 조회</text>
+  </g>
+  <g id="worker-state" data-source="worker" data-target="state">
+    <path d="M305.0 372 L305 385 L798 385 L798 93 L725 93.0" stroke="#086960" fill="none" stroke-width="2.2" marker-end="url(#a1)" />
+    <text x="755" y="300" text-anchor="middle" font-weight="500" font-size="16" fill="#086960">완료 처리</text>
+  </g>
+</svg>
