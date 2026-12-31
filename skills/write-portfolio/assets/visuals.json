@@ -1,0 +1,22 @@
+{
+  "typ": "portrait.typ",
+  "figures": [
+    {
+      "id": "conversion",
+      "kind": "system",
+      "page": 1,
+      "question": "이미 완료된 문서를 다시 변환하지 않고 어디서 조회하는가?",
+      "source": "conversion.drawio",
+      "svg": "conversion.svg",
+      "roles": {
+        "editor": "문서 편집기",
+        "api": "작업 접수 및 조회",
+        "queue": "변환 대기열",
+        "worker": "문서 변환 처리기",
+        "state": "작업 상태 저장소",
+        "result": "결과 파일 저장소"
+      },
+      "technologies": []
+    }
+  ]
+}

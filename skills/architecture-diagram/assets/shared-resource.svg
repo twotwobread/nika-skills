@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="278" viewBox="0 0 720 278" font-family="DejaVu Sans">
+  <title>Seat hold lifecycle</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#426171" />
+    </marker>
+  </defs>
+  <g id="title">
+    <text x="22" y="35.5" fill="#234c70" font-weight="bold" font-size="25" text-anchor="start">Seat hold lifecycle</text>
+  </g>
+  <g id="request">
+    <rect x="18" y="56" width="322" height="102" rx="6" fill="#eaf3fa" stroke="#b7d3e7" />
+    <text x="30" y="80" fill="#234c70" font-weight="bold" font-size="14" text-anchor="start">On request</text>
+    <g id="requestn">
+      <rect x="91" y="96" width="176" height="48" rx="6" fill="#ffffff" stroke="#234c70" />
+      <text x="179.0" y="125.78" fill="#234c70" font-weight="bold" font-size="17" text-anchor="middle">Hold service</text>
+    </g>
+  </g>
+  <g id="timer">
+    <rect x="380" y="56" width="322" height="102" rx="6" fill="#fbf1df" stroke="#e5cda0" />
+    <text x="392" y="80" fill="#775220" font-weight="bold" font-size="14" text-anchor="start">On timeout</text>
+    <g id="timern">
+      <rect x="453" y="96" width="176" height="48" rx="6" fill="#ffffff" stroke="#775220" />
+      <text x="541.0" y="125.78" fill="#775220" font-weight="bold" font-size="17" text-anchor="middle">Expiry worker</text>
+    </g>
+  </g>
+  <g id="ledger">
+    <rect x="272" y="207" width="176" height="48" rx="6" fill="#ffffff" stroke="#205947" />
+    <text x="360.0" y="236.78" fill="#205947" font-weight="bold" font-size="17" text-anchor="middle">Seat ledger</text>
+  </g>
+  <g id="requestn-ledger" data-source="requestn" data-target="ledger">
+    <path d="M179 144 L179 231 L272 231" fill="none" stroke="#426171" stroke-width="2" marker-end="url(#arrow)" />
+    <text x="221" y="221" fill="#334e60" text-anchor="middle" font-size="14">reserve seat</text>
+  </g>
+  <g id="timern-ledger" data-source="timern" data-target="ledger">
+    <path d="M541 144 L541 231 L448 231" fill="none" stroke="#426171" stroke-width="2" marker-end="url(#arrow)" />
+    <text x="494" y="221" fill="#334e60" text-anchor="middle" font-size="14">release seat</text>
+  </g>
+</svg>

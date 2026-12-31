@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="290" viewBox="0 0 720 290" font-family="DejaVu Sans">
+  <title>Seat booking</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#426171" />
+    </marker>
+  </defs>
+  <g id="title">
+    <text x="22" y="35.5" fill="#234c70" font-weight="bold" font-size="25" text-anchor="start">Seat booking</text>
+  </g>
+  <g id="booking">
+    <rect x="223" y="57" width="477" height="214" rx="6" fill="#eaf3fa" stroke="#b7d3e7" />
+    <text x="235" y="81" fill="#234c70" font-weight="bold" font-size="14" text-anchor="start">Reservation service</text>
+    <g id="alloc">
+      <rect x="246" y="139" width="154" height="48" rx="6" fill="#ffffff" stroke="#234c70" />
+      <text x="323.0" y="168.78" fill="#234c70" font-weight="bold" font-size="17" text-anchor="middle">Seat allocator</text>
+    </g>
+    <g id="ledger">
+      <rect x="520" y="107" width="151" height="48" rx="6" fill="#ffffff" stroke="#234c70" />
+      <text x="595.5" y="136.78" fill="#234c70" font-weight="bold" font-size="17" text-anchor="middle">Seat ledger</text>
+    </g>
+    <g id="issue">
+      <rect x="520" y="201" width="151" height="48" rx="6" fill="#ffffff" stroke="#234c70" />
+      <text x="595.5" y="230.78" fill="#234c70" font-weight="bold" font-size="17" text-anchor="middle">Ticket issuer</text>
+    </g>
+  </g>
+  <g id="desk">
+    <rect x="18" y="139" width="148" height="48" rx="6" fill="#ffffff" stroke="#234c70" />
+    <text x="92.0" y="168.78" fill="#234c70" font-weight="bold" font-size="17" text-anchor="middle">Booking desk</text>
+  </g>
+  <g id="desk-alloc" data-source="desk" data-target="alloc">
+    <path d="M166 163 L246 163" fill="none" stroke="#426171" stroke-width="2" marker-end="url(#arrow)" />
+    <text x="205" y="153" fill="#334e60" text-anchor="middle" font-size="14">reserve</text>
+  </g>
+  <g id="alloc-ledger" data-source="alloc" data-target="ledger">
+    <path d="M400 163 L453 163 L453 131 L520 131" fill="none" stroke="#426171" stroke-width="2" marker-end="url(#arrow)" />
+    <text x="472" y="121" fill="#334e60" text-anchor="middle" font-size="14">hold</text>
+  </g>
+  <g id="alloc-issue" data-source="alloc" data-target="issue">
+    <path d="M400 163 L453 163 L453 225 L520 225" fill="none" stroke="#426171" stroke-width="2" marker-end="url(#arrow)" />
+    <text x="486" y="215" fill="#334e60" text-anchor="middle" font-size="14">confirm</text>
+  </g>
+</svg>

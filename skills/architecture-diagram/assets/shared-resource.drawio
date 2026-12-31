@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile>
+  <diagram name="Seat hold lifecycle" id="shared-resource">
+    <mxGraphModel pageWidth="720" pageHeight="278" page="1" grid="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" vertex="1" value="Seat hold lifecycle" style="rounded=1;arcSize=12;fillColor=none;strokeColor=none;fontColor=#234c70;fontFamily=DejaVu Sans;fontStyle=1;fontSize=25;align=left;">
+          <mxGeometry x="20" y="8" width="680" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="request" parent="1" vertex="1" value="On request" style="rounded=1;arcSize=12;fillColor=#eaf3fa;strokeColor=#b7d3e7;fontColor=#234c70;fontFamily=DejaVu Sans;fontStyle=1;fontSize=14;align=left;verticalAlign=top;spacingTop=9;spacingLeft=12;container=1;">
+          <mxGeometry x="18" y="56" width="322" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="requestn" parent="request" vertex="1" value="Hold service" style="rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#234c70;fontColor=#234c70;fontFamily=DejaVu Sans;fontStyle=1;fontSize=17;align=center;">
+          <mxGeometry x="73" y="40" width="176" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="timer" parent="1" vertex="1" value="On timeout" style="rounded=1;arcSize=12;fillColor=#fbf1df;strokeColor=#e5cda0;fontColor=#775220;fontFamily=DejaVu Sans;fontStyle=1;fontSize=14;align=left;verticalAlign=top;spacingTop=9;spacingLeft=12;container=1;">
+          <mxGeometry x="380" y="56" width="322" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="timern" parent="timer" vertex="1" value="Expiry worker" style="rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#775220;fontColor=#775220;fontFamily=DejaVu Sans;fontStyle=1;fontSize=17;align=center;">
+          <mxGeometry x="73" y="40" width="176" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ledger" parent="1" vertex="1" value="Seat ledger" style="rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#205947;fontColor=#205947;fontFamily=DejaVu Sans;fontStyle=1;fontSize=17;align=center;">
+          <mxGeometry x="272" y="207" width="176" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="requestn-ledger" parent="1" edge="1" source="requestn" target="ledger" value="reserve seat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#426171;fontFamily=DejaVu Sans;fontColor=#334e60;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="179" y="231" />
+            </Array>
+            <mxPoint x="39.0" y="-15.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="timern-ledger" parent="1" edge="1" source="timern" target="ledger" value="release seat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#426171;fontFamily=DejaVu Sans;fontColor=#334e60;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=1;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="541" y="231" />
+            </Array>
+            <mxPoint x="-44.0" y="-15.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

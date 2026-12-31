@@ -1,0 +1,43 @@
+<mxfile>
+  <diagram name="문서 처리" id="queue">
+    <mxGraphModel grid="1" gridSize="10">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="service" value="문서 변환 서비스" parent="1" vertex="1" style="swimlane;startSize=32;rounded=1;fillColor=#dbeafe;strokeColor=#64748b;fontSize=14;">
+          <mxGeometry x="210" y="40" width="580" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="client" value="문서 제출자" parent="1" vertex="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#f1f5f9;strokeColor=#64748b;">
+          <mxGeometry x="50" y="110" width="32" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="api" value="요청 접수·결과 조회&#10;FastAPI" parent="service" vertex="1" style="rounded=1;fillColor=#dbeafe;strokeColor=#2563eb;">
+          <mxGeometry x="30" y="70" width="120" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="queue" value="변환 대기열&#10;RabbitMQ" parent="service" vertex="1" style="rounded=1;fillColor=#fef3c7;strokeColor=#b45309;">
+          <mxGeometry x="240" y="70" width="100" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="worker" value="문서 형식 변환&#10;Worker" parent="service" vertex="1" style="rounded=1;fillColor=#dbeafe;strokeColor=#2563eb;">
+          <mxGeometry x="440" y="70" width="110" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="store" value="변환 결과 보관&#10;PostgreSQL" parent="service" vertex="1" style="shape=cylinder3;boundedLbl=1;size=8;fillColor=#ccfbf1;strokeColor=#0f766e;">
+          <mxGeometry x="230" y="165" width="120" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="request" value="변환 요청" parent="1" source="client" target="api" edge="1" style="endArrow=block;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="enqueue" value="등록" parent="service" source="api" target="queue" edge="1" style="endArrow=block;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="consume" value="작업 전달" parent="service" source="queue" target="worker" edge="1" style="endArrow=block;dashed=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="write" value="저장" parent="service" source="worker" target="store" edge="1" style="edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=1;entryY=0.5;endArrow=block;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="read" value="결과 조회" parent="service" source="api" target="store" edge="1" style="edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0;entryY=0.5;endArrow=block;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

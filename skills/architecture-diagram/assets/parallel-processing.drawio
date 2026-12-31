@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile>
+  <diagram name="Print proof release" id="parallel-processing">
+    <mxGraphModel pageWidth="720" pageHeight="282" page="1" grid="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" vertex="1" value="Print proof release" style="rounded=1;arcSize=12;fillColor=none;strokeColor=none;fontColor=#234c70;fontFamily=DejaVu Sans;fontStyle=1;fontSize=25;align=left;">
+          <mxGeometry x="20" y="8" width="680" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="checks" parent="1" vertex="1" value="Independent checks" style="rounded=1;arcSize=12;fillColor=#eaf3fa;strokeColor=#b7d3e7;fontColor=#234c70;fontFamily=DejaVu Sans;fontStyle=1;fontSize=14;align=left;verticalAlign=top;spacingTop=9;spacingLeft=12;container=1;">
+          <mxGeometry x="238" y="54" width="245" height="208" as="geometry" />
+        </mxCell>
+        <mxCell id="intake" parent="1" vertex="1" value="Proof intake" style="rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#234c70;fontColor=#234c70;fontFamily=DejaVu Sans;fontStyle=1;fontSize=17;align=center;">
+          <mxGeometry x="16" y="140" width="143" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="gate" parent="1" vertex="1" value="Release gate" style="rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#205947;fontColor=#205947;fontFamily=DejaVu Sans;fontStyle=1;fontSize=17;align=center;">
+          <mxGeometry x="550" y="140" width="151" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="color" parent="checks" vertex="1" value="Color check" style="rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#234c70;fontColor=#234c70;fontFamily=DejaVu Sans;fontStyle=1;fontSize=17;align=center;">
+          <mxGeometry x="35" y="45" width="173" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="intake-color" parent="1" edge="1" source="intake" target="color" value="proof" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#426171;fontFamily=DejaVu Sans;fontColor=#334e60;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="194" y="164" />
+              <mxPoint x="194" y="123" />
+            </Array>
+            <mxPoint x="19.5" y="-14.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="color-gate" parent="1" edge="1" source="color" target="gate" value="pass" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#426171;fontFamily=DejaVu Sans;fontColor=#334e60;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="519" y="123" />
+              <mxPoint x="519" y="164" />
+            </Array>
+            <mxPoint x="-20.5" y="-14.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="font" parent="checks" vertex="1" value="Font check" style="rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#234c70;fontColor=#234c70;fontFamily=DejaVu Sans;fontStyle=1;fontSize=17;align=center;">
+          <mxGeometry x="35" y="133" width="173" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="intake-font" parent="1" edge="1" source="intake" target="font" value="proof" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#426171;fontFamily=DejaVu Sans;fontColor=#334e60;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="194" y="164" />
+              <mxPoint x="194" y="211" />
+            </Array>
+            <mxPoint x="21.0" y="-12.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="font-gate" parent="1" edge="1" source="font" target="gate" value="pass" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#426171;fontFamily=DejaVu Sans;fontColor=#334e60;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="519" y="211" />
+              <mxPoint x="519" y="164" />
+            </Array>
+            <mxPoint x="-21.0" y="-11.5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

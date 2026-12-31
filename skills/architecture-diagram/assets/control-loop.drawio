@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile>
+  <diagram name="Queue lag regulation" id="control-loop">
+    <mxGraphModel pageWidth="720" pageHeight="280" page="1" grid="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" vertex="1" value="Queue lag regulation" style="rounded=1;arcSize=12;fillColor=none;strokeColor=none;fontColor=#234c70;fontFamily=DejaVu Sans;fontStyle=1;fontSize=25;align=left;">
+          <mxGeometry x="20" y="8" width="680" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="controller" parent="1" vertex="1" value="Autoscaler" style="rounded=1;arcSize=12;fillColor=#eaf3fa;strokeColor=#b7d3e7;fontColor=#234c70;fontFamily=DejaVu Sans;fontStyle=1;fontSize=14;align=left;verticalAlign=top;spacingTop=9;spacingLeft=12;container=1;">
+          <mxGeometry x="18" y="58" width="430" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="monitor" parent="controller" vertex="1" value="Lag monitor" style="rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#234c70;fontColor=#234c70;fontFamily=DejaVu Sans;fontStyle=1;fontSize=17;align=center;">
+          <mxGeometry x="16" y="53" width="146" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="policy" parent="controller" vertex="1" value="Scale policy" style="rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#234c70;fontColor=#234c70;fontFamily=DejaVu Sans;fontStyle=1;fontSize=17;align=center;">
+          <mxGeometry x="262" y="53" width="149" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="pool" parent="1" vertex="1" value="Worker pool" style="rounded=1;arcSize=12;fillColor=#ffffff;strokeColor=#205947;fontColor=#205947;fontFamily=DejaVu Sans;fontStyle=1;fontSize=17;align=center;">
+          <mxGeometry x="538" y="111" width="163" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="monitor-policy" parent="1" edge="1" source="monitor" target="policy" value="lag" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#426171;fontFamily=DejaVu Sans;fontColor=#334e60;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0.0" y="-15.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="policy-pool" parent="1" edge="1" source="policy" target="pool" value="resize" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#426171;fontFamily=DejaVu Sans;fontColor=#334e60;fontSize=14;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-1.5" y="-15.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pool-monitor" parent="1" edge="1" source="pool" target="monitor" value="report backlog" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#426171;fontFamily=DejaVu Sans;fontColor=#334e60;fontSize=14;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="619.5" y="240" />
+              <mxPoint x="107" y="240" />
+            </Array>
+            <mxPoint x="-12.25" y="-17.0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
