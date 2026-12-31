@@ -12,6 +12,10 @@
 
 일반 세션에서 호출합니다. [총괄 스킬](skills/project-coordinator/SKILL.md)이 완료 조건과 검증 대상을 정하고 [검증 스킬](skills/verify/SKILL.md)이 실행 증거를 대조합니다. Paseo는 선택 사항입니다. 설치만으로 프로필, 예약 작업, 하위 세션이 생성되지 않습니다. 검증 결과 검사기는 Node.js 22 이상에서 실행합니다.
 
+총괄 세션은 작업 단계에 맞춰 [진행 보고](skills/project-coordinator/assets/progress-report.md), [의사결정 요청](skills/project-coordinator/assets/decision-report.md), [완료·인계 보고](skills/project-coordinator/assets/completion-report.md)를 작성합니다. [보고 기준](skills/project-coordinator/references/reporting.md)과 [시각화 예시](skills/project-coordinator/references/visualization.md)에 따라 단순 변경은 짧게, 복잡한 흐름은 그림과 검증 근거로 설명합니다.
+
+- `$project-coordinator 현재 기록만 보고 복습 기능의 변경 전후를 그려 줘. 실패·미검증 항목과 내가 결정할 일을 알려 줘.`
+
 [이 저장소에서 실행하기](docs/VERIFY.md) · [계획과 결과의 JSON 형식](skills/verify/references/report.md)
 
 ## 아키텍처 다이어그램

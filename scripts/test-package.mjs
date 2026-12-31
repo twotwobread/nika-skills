@@ -44,7 +44,10 @@ try {
   const shared = join(home, '.agents/skills');
   const checkWorkflow = async () => {
     for (const file of ['verify/SKILL.md', 'verify/references/report.md', 'verify/references/execution.md',
-      'verify/scripts/check.mjs', 'project-coordinator/SKILL.md', 'project-coordinator/references/paseo.md']) {
+      'verify/scripts/check.mjs', 'project-coordinator/SKILL.md', 'project-coordinator/references/paseo.md',
+      'project-coordinator/references/reporting.md', 'project-coordinator/references/visualization.md',
+      'project-coordinator/assets/progress-report.md', 'project-coordinator/assets/decision-report.md',
+      'project-coordinator/assets/completion-report.md']) {
       assert.deepEqual(await readFile(join(shared, file)), await readFile(join(root, 'skills', file)));
     }
   };
@@ -133,7 +136,8 @@ try {
   await checkDiagram();
   assert.deepEqual(statuses.map(s => s.name).sort(), ['analyze-job-description', 'architecture-diagram', 'build-learning-materials', 'career', 'knowledge-lookup', 'learning-capture', 'project-coordinator', 'verify', 'write-portfolio', 'write-resume']);
   await checkCareer();
-  for (const file of ['verify/scripts/check.mjs', 'project-coordinator/SKILL.md']) {
+  for (const file of ['verify/scripts/check.mjs', 'project-coordinator/SKILL.md',
+    'project-coordinator/assets/completion-report.md']) {
     const path = join(shared, file);
     const original = await readFile(path);
     await writeFile(path, 'local workflow edit');
