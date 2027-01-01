@@ -9,6 +9,7 @@
 | 대상 | 실행 | 직접 관찰할 항목 |
 |---|---|---|
 | CLI·설치·업데이트 | `mise exec -- npm run pack:local` 후 `mise exec -- npm run test:package` | 빌드한 파일을 임시 프로젝트에 설치하고 설치본으로 init·status·update를 실행한다. 로컬 수정 시 충돌 종료 코드와 파일 보존을 함께 본다. |
+| 기존 총괄 간 협업 | `mise exec -- node --test tests/collaboration.test.mjs` | 임시 Git 원본과 대역 CLI에서 질문·답변·재개, 잘못된 대상 차단, 큐 중복과 본문 유출 여부를 확인한다. |
 | 학습 자료 화면 | Playwright와 Chromium이 준비된 환경에서 `mise exec -- node tests/learning-materials.browser.cjs` | 생성한 교재에서 입력·채점·저장 후 이동과 새로고침을 확인한다. 레이아웃 변경은 해당 화면도 열어 본다. |
 | 검증 검사기 | 아래 인계 명령으로 정상·실패·판정 보류 기록을 각각 입력한다. | 모두 통과하면 0, 미통과 또는 INCONCLUSIVE가 있으면 1, 대상 불일치나 증거 누락은 2다. |
 

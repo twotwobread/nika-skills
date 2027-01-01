@@ -60,7 +60,7 @@ try {
   const shared = join(home, '.agents/skills');
   const checkWorkflow = async () => {
     for (const file of ['verify/SKILL.md', 'verify/assets/VERIFY.md', 'verify/references/report.md', 'verify/references/execution.md',
-      'verify/scripts/check.mjs', 'project-coordinator/SKILL.md', 'project-coordinator/references/paseo.md',
+      'project-collaboration/SKILL.md', 'project-collaboration/scripts/notify.mjs', 'verify/scripts/check.mjs', 'project-coordinator/SKILL.md', 'project-coordinator/references/paseo.md',
       'project-coordinator/references/reporting.md', 'project-coordinator/references/visualization.md',
       'project-coordinator/assets/progress-report.md', 'project-coordinator/assets/decision-report.md',
       'project-coordinator/assets/completion-report.md']) {
@@ -156,7 +156,7 @@ try {
   manifest.files['SKILL.md'] = createHash('sha256').update(priorSkill).digest('hex');
   await writeFile(join(skill, 'SKILL.md'), priorSkill);
   await writeFile(manifestPath, JSON.stringify(manifest));
-  for (const name of ['verify', 'project-coordinator']) await rm(join(shared, name), {recursive: true});
+  for (const name of ['verify', 'project-coordinator', 'project-collaboration']) await rm(join(shared, name), {recursive: true});
   for (const name of explanationSkills) await rm(join(shared, name), { recursive: true });
   await rm(lookup, { recursive: true });
   await rm(materials, { recursive: true });
@@ -179,9 +179,9 @@ try {
   assert.deepEqual(JSON.parse(summary), { ready: true, pending: [] });
   const statuses = JSON.parse(run(['status']).stdout);
   await checkExplanationSkills();
-  assert.deepEqual(statuses.map(s => s.name).sort(), ['analyze-job-description', 'apply-job', 'architecture-diagram', 'build-learning-materials', 'career', 'knowledge-lookup', 'learning-capture', 'project-coordinator', 'technical-explainer', 'verify', 'write-portfolio', 'write-resume']);
+  assert.deepEqual(statuses.map(s => s.name).sort(), ['analyze-job-description', 'apply-job', 'architecture-diagram', 'build-learning-materials', 'career', 'knowledge-lookup', 'learning-capture', 'project-collaboration', 'project-coordinator', 'technical-explainer', 'verify', 'write-portfolio', 'write-resume']);
   await checkCareer();
-  for (const file of ['verify/scripts/check.mjs', 'verify/assets/VERIFY.md', 'project-coordinator/SKILL.md',
+  for (const file of ['project-collaboration/SKILL.md', 'project-collaboration/scripts/notify.mjs', 'verify/scripts/check.mjs', 'verify/assets/VERIFY.md', 'project-coordinator/SKILL.md',
     'project-coordinator/assets/completion-report.md']) {
     const path = join(shared, file);
     const original = await readFile(path);

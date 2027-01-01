@@ -2,6 +2,8 @@
 
 ## 상태
 
+현재 소스는 `project-collaboration`도 설치합니다. 0.8.0 배포본에는 포함되지 않습니다.
+
 - 메인 패키지 `@suyoung9137/nika-skills`와 대상별 바이너리 패키지 `@suyoung9137/nika-skills-linux-x64`, `@suyoung9137/nika-skills-darwin-arm64` 사용
 - npm 계정: `suyoung9137`
 - 자체 코드: MIT 라이선스. 번들 의존성은 해당 라이선스와 고지 적용

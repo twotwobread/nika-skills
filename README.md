@@ -12,6 +12,8 @@ Nika Skills `0.8.0`는 **learning-capture**, **knowledge-lookup**, **build-learn
 
 일반 세션에서 호출합니다. [총괄 스킬](skills/project-coordinator/SKILL.md)이 완료 조건과 검증 대상을 정하고 [검증 스킬](skills/verify/SKILL.md)이 실행 증거를 대조합니다. Paseo는 선택 사항입니다. 기본 설치는 프로필을 생성하지 않습니다. 예약 작업과 하위 세션도 자동으로 시작하지 않습니다. 검증 결과 검사기는 Node.js 22 이상에서 실행합니다.
 
+현재 소스에 [project-collaboration](skills/project-collaboration/SKILL.md)을 추가했습니다. 공개 0.8.0에는 포함되지 않습니다. 예를 들어 `$project-collaboration 기존 편집 총괄에게 기획을 요청하고 결정 배경 질문은 이 대화에서 받아 줘`처럼 사용합니다. 같은 사용자·기본 로컬 Paseo의 기존 대화끼리 비공개 기록을 공유하며 설치만으로 메시지를 보내지 않습니다.
+
 현재 소스의 총괄 스킬은 [작업 공간 관리](skills/project-coordinator/references/workspace-lifecycle.md)와 [정리 전 검사](skills/project-coordinator/references/cleanup-check.md)를 지원합니다. 검사기는 작업 공간이나 브랜치를 삭제하지 않습니다. [프로젝트 문서 양식](skills/project-coordinator/assets/project/)은 필요한 항목만 선택해 적용하세요. 설치할 때 프로젝트 파일을 자동 수정하지 않습니다.
 
 총괄 세션은 작업 단계에 맞춰 [진행 보고](skills/project-coordinator/assets/progress-report.md), [의사결정 요청](skills/project-coordinator/assets/decision-report.md), [완료·인계 보고](skills/project-coordinator/assets/completion-report.md)를 작성합니다. [보고 기준](skills/project-coordinator/references/reporting.md)과 [시각화 예시](skills/project-coordinator/references/visualization.md)에 따라 단순 변경은 짧게, 복잡한 흐름은 그림과 검증 근거로 설명합니다.
@@ -115,6 +117,7 @@ npx @suyoung9137/nika-skills@latest update
 ```text
 skills/verify/              # 사용자 흐름 검증 및 결과 검사기
 skills/project-coordinator/ # 업무 위임·검증·재작업 조율
+skills/project-collaboration/ # 기존 총괄 간 요청·회신 관리
 skills/apply-job/           # Drive의 Dot 브리핑 검토와 지원 준비
 skills/career/              # 옵트인 경력 근거 검토·이력서·포폴 작성 지침
 skills/architecture-diagram/ # 설계 다이어그램 작성·검토 지침과 예시

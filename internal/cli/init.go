@@ -108,7 +108,7 @@ func newInitCommandWithResolver(fetch obsidian.Fetcher, resolver hostpath.Resolv
 				return err
 			}
 			if len(agents) > 0 {
-				if _, err = fmt.Fprintln(cmd.OutOrStdout(), "Shared learning-capture, knowledge-lookup, build-learning-materials, architecture-diagram, technical-explainer, verify, project-coordinator, analyze-job-description, write-resume, write-portfolio, apply-job and career skills installed in ~/.agents/skills/. Career is opt-in with a user-designated root; no career collection or application submission is enabled. Requires Node.js; lesson authoring builds additionally use Python 3.10+. pi: /reload. Codex: request the skill; restart if not discovered. Sandbox access to the vault may need approval. Optional session guidance: ~/.agents/skills/learning-capture/references/session-guidance.md (not enabled automatically; review before adding to your instructions)."); err != nil {
+				if _, err = fmt.Fprintln(cmd.OutOrStdout(), "Shared learning-capture, knowledge-lookup, build-learning-materials, architecture-diagram, technical-explainer, verify, project-coordinator, project-collaboration, analyze-job-description, write-resume, write-portfolio, apply-job and career skills installed in ~/.agents/skills/. Career is opt-in with a user-designated root; no career collection or application submission is enabled. Requires Node.js; lesson authoring builds additionally use Python 3.10+. pi: /reload. Codex: request the skill; restart if not discovered. Sandbox access to the vault may need approval. Optional session guidance: ~/.agents/skills/learning-capture/references/session-guidance.md (not enabled automatically; review before adding to your instructions)."); err != nil {
 					return err
 				}
 			}
