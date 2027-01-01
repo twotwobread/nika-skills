@@ -3,7 +3,7 @@
 여러 프로젝트의 pi·Codex 세션에서 사용하는 개인 공통 스킬을 설치·업데이트하는 패키지.
 기존 Learning Wiki의 Go CLI, npm 플랫폼 패키지, CI/CD를 재사용합니다.
 
-Nika Skills `0.8.0`는 **learning-capture**, **knowledge-lookup**, **build-learning-materials**, **architecture-diagram**, **verify**, **project-coordinator**, **technical-explainer**, **apply-job**, **analyze-job-description**, **write-resume**, **write-portfolio**, **career**를 포함합니다. npm `0.4.0`에는 learning-capture만 있습니다. 지식 조회·사전 허용된 자발적 수집은 스킬과 사용자 지침으로 연결하며, DB·서버·세션 훅·자동 ingest는 추가하지 않습니다. [가벼운 지식 활용·수집 흐름](docs/knowledge-workflow.md)과 [시각적 학습 자료 제작](docs/learning-materials.md)을 참고하세요.
+Nika Skills `0.9.0`은 **learning-capture**, **knowledge-lookup**, **build-learning-materials**, **architecture-diagram**, **verify**, **project-coordinator**, **project-collaboration**, **technical-explainer**, **apply-job**, **analyze-job-description**, **write-resume**, **write-portfolio**, **career**를 포함합니다. npm `0.4.0`에는 learning-capture만 있습니다. 지식 조회·사전 허용된 자발적 수집은 스킬과 사용자 지침으로 연결하며, DB·서버·세션 훅·자동 ingest는 추가하지 않습니다. [가벼운 지식 활용·수집 흐름](docs/knowledge-workflow.md)과 [시각적 학습 자료 제작](docs/learning-materials.md)을 참고하세요.
 
 ## 실제 실행 검증과 프로젝트 총괄
 
@@ -11,6 +11,8 @@ Nika Skills `0.8.0`는 **learning-capture**, **knowledge-lookup**, **build-learn
 - `$project-coordinator 오답 복습을 구현하고 Paseo의 독립 세션에서 기존 점수 보존과 새로고침 후 진도를 검증해 줘. 배포는 제외해.`
 
 일반 세션에서 호출합니다. [총괄 스킬](skills/project-coordinator/SKILL.md)이 완료 조건과 검증 대상을 정하고 [검증 스킬](skills/verify/SKILL.md)이 실행 증거를 대조합니다. Paseo는 선택 사항입니다. 기본 설치는 프로필을 생성하지 않습니다. 예약 작업과 하위 세션도 자동으로 시작하지 않습니다. 검증 결과 검사기는 Node.js 22 이상에서 실행합니다.
+
+0.9.0에서 [project-collaboration](skills/project-collaboration/SKILL.md)을 추가했습니다. 예를 들어 `$project-collaboration 기존 편집 총괄에게 기획을 요청하고 결정 배경 질문은 이 대화에서 받아 줘`처럼 사용합니다. 같은 사용자·기본 로컬 Paseo의 기존 대화끼리 비공개 기록을 공유하며 설치만으로 메시지를 보내지 않습니다.
 
 현재 소스의 총괄 스킬은 [작업 공간 관리](skills/project-coordinator/references/workspace-lifecycle.md)와 [정리 전 검사](skills/project-coordinator/references/cleanup-check.md)를 지원합니다. 검사기는 작업 공간이나 브랜치를 삭제하지 않습니다. [프로젝트 문서 양식](skills/project-coordinator/assets/project/)은 필요한 항목만 선택해 적용하세요. 설치할 때 프로젝트 파일을 자동 수정하지 않습니다.
 
@@ -66,9 +68,9 @@ Node.js 22 이상. Linux/WSL x64와 macOS arm64 지원. 최종 사용자에게 G
 npm에서 다음과 같이 실행합니다.
 
 ```bash
-npx @suyoung9137/nika-skills@0.8.0 init
+npx @suyoung9137/nika-skills@0.9.0 init
 # 비대화형
-npx @suyoung9137/nika-skills@0.8.0 wiki init --vault "$HOME/Documents/LearningWiki" --create
+npx @suyoung9137/nika-skills@0.9.0 wiki init --vault "$HOME/Documents/LearningWiki" --create
 ```
 
 수집·조회 스킬을 위한 init의 기존 Vault 연결 마법사를 유지합니다. 학습 자료 제작과 다이어그램 작성에는 Vault나 binding이 필요하지 않지만, 이번 변경에서 별도의 Vault 없는 번들 설치 명령을 추가하지는 않습니다.
@@ -115,6 +117,7 @@ npx @suyoung9137/nika-skills@latest update
 ```text
 skills/verify/              # 사용자 흐름 검증 및 결과 검사기
 skills/project-coordinator/ # 업무 위임·검증·재작업 조율
+skills/project-collaboration/ # 기존 총괄 간 요청·회신 관리
 skills/apply-job/           # Drive의 Dot 브리핑 검토와 지원 준비
 skills/career/              # 옵트인 경력 근거 검토·이력서·포폴 작성 지침
 skills/architecture-diagram/ # 설계 다이어그램 작성·검토 지침과 예시
