@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, realpathSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync, execFileSync } from 'node:child_process';
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const script = fileURLToPath(new URL('../skills/project-collaboration/scripts/notify.mjs', import.meta.url));
 function fixture(t) {
-  const home = mkdtempSync(join(tmpdir(), 'relay-'));
+  const home = mkdtempSync(join(realpathSync(tmpdir()), 'relay-'));
   t.after(() => rmSync(home, {recursive:true, force:true}));
   const id = randomUUID();
   const dir = join(home, '.local/state/project-handoffs', id);
